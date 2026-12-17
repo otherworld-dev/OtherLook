@@ -1,0 +1,18 @@
+BEGIN:VCARD
+VERSION:2.1
+N;LANGUAGE=en-gb:Patel;Raj
+FN:Raj Patel
+ORG:Contoso Ltd
+TITLE:Finance Director
+TEL;WORK;VOICE:+44 161 496 0000
+TEL;CELL;VOICE:+44 7700 900456
+TEL;WORK;FAX:+44 161 496 0001
+ADR;WORK;PREF:;;1 Deansgate;Manchester;;M3 1AZ;United Kingdom
+LABEL;WORK;PREF;ENCODING=QUOTED-PRINTABLE:1 Deansgate=0D=0AManchester M3 1AZ
+EMAIL;PREF;INTERNET:raj.patel@contoso.example
+NOTE;ENCODING=QUOTED-PRINTABLE;CHARSET=utf-8:First line=0D=0ASecond line with =C3=A9 accent and a so=
+ft break
+X-MS-OL-DEFAULT-POSTAL-ADDRESS:2
+X-MS-OL-DESIGN;CHARSET=utf-8:<card xmlns="http://schemas.microsoft.com/office/outlook/12/electronicbusinesscards" ver="1.0"/>
+REV:20261001T091500Z
+END:VCARD

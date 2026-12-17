@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-unsnooze-messages"
+description = "Enables the unsnooze_messages command without any pre-configured scope."
+commands.allow = ["unsnooze_messages"]
+
+[[permission]]
+identifier = "deny-unsnooze-messages"
+description = "Denies the unsnooze_messages command without any pre-configured scope."
+commands.deny = ["unsnooze_messages"]

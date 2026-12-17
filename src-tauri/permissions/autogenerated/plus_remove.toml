@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-plus-remove"
+description = "Enables the plus_remove command without any pre-configured scope."
+commands.allow = ["plus_remove"]
+
+[[permission]]
+identifier = "deny-plus-remove"
+description = "Denies the plus_remove command without any pre-configured scope."
+commands.deny = ["plus_remove"]

@@ -1,0 +1,68 @@
+name: Linux
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Tauri prerequisites, a Secret Service and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential curl wget file patchelf pkg-config \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev \
+            libxdo-dev libssl-dev libdbus-1-dev \
+            desktop-file-utils squashfs-tools xdg-utils \
+            dbus-x11 gnome-keyring
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Front end
+        run: |
+          npm run check
+          npm run build
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests (with gnome-keyring as the Secret Service)
+        run: |
+          dbus-run-session -- bash -c '
+            printf "ci" | gnome-keyring-daemon --unlock --components=secrets >/dev/null
+            OTHERLOOK_TEST_KEYRING=1 cargo test --workspace'
+
+      - name: GreenMail integration tests
+        run: |
+          docker run -d --name greenmail -p 3025:3025 -p 3143:3143 -p 3465:3465 -p 3993:3993 \
+            -e GREENMAIL_OPTS="-Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled" \
+            greenmail/standalone
+          for i in $(seq 60); do (echo > /dev/tcp/localhost/3143) 2>/dev/null && break; sleep 1; done
+          OTHERLOOK_TEST_IMAP=1 cargo test -p otherlook-engine --test greenmail -- --include-ignored --test-threads=1
+
+      - name: Bundle (.deb and AppImage)
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: npx tauri build --bundles deb,appimage
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: otherlook-linux
+          path: |
+            target/release/bundle/deb/*.deb
+            target/release/bundle/appimage/*.AppImage

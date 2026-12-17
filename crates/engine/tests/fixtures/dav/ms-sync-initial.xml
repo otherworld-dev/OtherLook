@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:card="urn:ietf:params:xml:ns:carddav" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns">
+ <d:response>
+  <d:href>/remote.php/dav/addressbooks/users/probe2/contacts/default</d:href>
+  <d:propstat>
+   <d:prop>
+    <d:getetag>&quot;1aff4984054cefa0f8e63f38d5392eed&quot;</d:getetag>
+   </d:prop>
+   <d:status>HTTP/1.1 200 OK</d:status>
+  </d:propstat>
+ </d:response>
+ <d:response>
+  <d:href>/remote.php/dav/addressbooks/users/probe2/contacts/fix%202.vcf</d:href>
+  <d:propstat>
+   <d:prop>
+    <d:getetag>&quot;348ffdba0b88db782394a5bf63968138&quot;</d:getetag>
+   </d:prop>
+   <d:status>HTTP/1.1 200 OK</d:status>
+  </d:propstat>
+ </d:response>
+ <d:response>
+  <d:href>/remote.php/dav/addressbooks/users/probe2/contacts/fix-1.vcf</d:href>
+  <d:propstat>
+   <d:prop>
+    <d:getetag>&quot;9974e6d82b3b94bc13579374c930cd51&quot;</d:getetag>
+   </d:prop>
+   <d:status>HTTP/1.1 200 OK</d:status>
+  </d:propstat>
+ </d:response>
+ <d:sync-token>http://sabre.io/ns/sync/4</d:sync-token>
+</d:multistatus>

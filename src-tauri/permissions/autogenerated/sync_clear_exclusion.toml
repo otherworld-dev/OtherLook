@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sync-clear-exclusion"
+description = "Enables the sync_clear_exclusion command without any pre-configured scope."
+commands.allow = ["sync_clear_exclusion"]
+
+[[permission]]
+identifier = "deny-sync-clear-exclusion"
+description = "Denies the sync_clear_exclusion command without any pre-configured scope."
+commands.deny = ["sync_clear_exclusion"]

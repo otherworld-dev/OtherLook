@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-task-from-message"
+description = "Enables the task_from_message command without any pre-configured scope."
+commands.allow = ["task_from_message"]
+
+[[permission]]
+identifier = "deny-task-from-message"
+description = "Denies the task_from_message command without any pre-configured scope."
+commands.deny = ["task_from_message"]

@@ -1,0 +1,23 @@
+[package]
+name = "otherlook-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+description = "Stdio MCP server giving Claude access to OtherLook mail (read, triage, drafts; no sending) and Nextcloud contacts, calendar and tasks"
+
+[[bin]]
+name = "otherlook-mcp"
+path = "src/main.rs"
+
+[dependencies]
+otherlook-engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[dev-dependencies]
+base64 = "0.22"
+tempfile = "3"
+# Seeds Nextcloud accounts and collections in test databases (adding them for real needs a server).
+rusqlite = { version = "0.37", features = ["bundled"] }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="330" viewBox="0 0 300 330"><defs>
+  <radialGradient id="gwynBody" cx="0.4" cy="0.28" r="1.0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.62" stop-color="#F4F0E8"/><stop offset="1" stop-color="#DDD5C6"/>
+  </radialGradient>
+  <clipPath id="portalClip"><ellipse cx="0" cy="0" rx="99" ry="117"/></clipPath>
+</defs><g transform="translate(150 158)"><ellipse rx="104" ry="122" fill="#23262B"/><circle cx="-30" cy="-64" r="2.4" fill="#4A4D52"/><circle cx="34" cy="-30" r="1.8" fill="#4A4D52"/><circle cx="-12" cy="-8" r="1.5" fill="#4A4D52"/><g clip-path="url(#portalClip)">
+               <circle cx="4" cy="188" r="88" fill="url(#gwynBody)"/>
+             </g><path d="M 4 104 Q 0 66 -26 8" fill="none" stroke="#F4F0E8" stroke-width="6" stroke-linecap="round"/><circle cx="-30" cy="6" r="13" fill="#C8553D" opacity="0.28"/><circle cx="-30" cy="6" r="9" fill="#C8553D"/><ellipse rx="104" ry="122" fill="none" stroke="#C8553D" stroke-width="24" opacity="0.16"/><ellipse rx="104" ry="122" fill="none" stroke="#C8553D" stroke-width="10"/><ellipse cx="-48" cy="112" rx="13" ry="10" transform="rotate(28 -48 112)" fill="#F4F0E8" stroke="#23262B" stroke-width="2.2"/></g></svg>

@@ -1,0 +1,22 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 18.1//EN
+N:Appleseed;Johnny;;;
+FN:Johnny Appleseed
+ORG:Example Inc.;
+item1.EMAIL;type=INTERNET;type=pref:johnny@mail.example
+item1.X-ABLabel:_$!<Other>!$_
+item2.EMAIL;type=INTERNET:jappleseed@example.com
+item2.X-ABLabel:Side project
+TEL;type=CELL;type=VOICE;type=pref:(408) 555-0123
+item3.TEL:+1 408 555 0199
+item3.X-ABLabel:Studio
+item4.ADR;type=HOME;type=pref:;;1 Infinite Loop;Cupertino;CA;95014;United States
+item4.X-ABADR:us
+item5.URL;type=pref:https://example.com/johnny
+item5.X-ABLabel:_$!<HomePage>!$_
+BDAY;X-APPLE-OMIT-YEAR=1604:1604-07-04
+X-ABUID:5AD380FD-B2DE-4261-BA99-DE1D1DB52FBE:ABPerson
+PHOTO;VALUE=uri:https://p52-contacts.icloud.com/1234/photo.jpg
+UID:5AD380FD-B2DE-4261-BA99-DE1D1DB52FBE
+END:VCARD

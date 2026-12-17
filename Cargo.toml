@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = ["crates/engine", "crates/mcp", "src-tauri"]
+
+[workspace.package]
+version = "0.4.0"
+edition = "2021"
+authors = ["Otherworld Dev Ltd"]
+license = "AGPL-3.0-or-later"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+otherlook-engine = { path = "crates/engine" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+
+# Argon2 at its real settings takes many seconds unoptimised; the sync tests derive keys often.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3

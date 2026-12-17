@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-update-launch-info"
+description = "Enables the update_launch_info command without any pre-configured scope."
+commands.allow = ["update_launch_info"]
+
+[[permission]]
+identifier = "deny-update-launch-info"
+description = "Denies the update_launch_info command without any pre-configured scope."
+commands.deny = ["update_launch_info"]

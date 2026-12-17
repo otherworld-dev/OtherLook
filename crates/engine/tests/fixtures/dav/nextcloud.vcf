@@ -1,0 +1,23 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Sabre//Sabre VObject 4.5.6//EN
+UID:4f2a8c1e-3b6d-4e0a-9c1f-7d8e9a0b1c2d
+FN:Sam O'Example
+N:O'Example;Sam;Jane;Dr.;PhD
+ORG:Example Org Ltd;Engineering
+TITLE:Sample Engineer
+EMAIL;TYPE=WORK:sam@example.org
+EMAIL;TYPE=HOME:sam.oexample@example.net
+TEL;TYPE=CELL:+44 7700 900123
+TEL;TYPE="WORK,VOICE":+44 20 7946 0958
+ADR;TYPE=HOME:;;12 Example Avenue;Sampletown;Example County;ZZ1 4AP;Unite
+ d Kingdom
+URL;TYPE=WORK:https://example.org
+BDAY;VALUE=DATE:19850412
+NOTE:Met at a sample event\, 2024.\nPrefers email\; never calls.
+CATEGORIES:Work,Friends
+PHOTO;ENCODING=b;TYPE=JPEG:/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAMCAgICAgMCAgIDA
+ wMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/
+REV;VALUE=DATE-AND-OR-TIME:20261030T101500Z
+X-SOCIALPROFILE;TYPE=twitter:https://social.example/sam
+END:VCARD

@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:4.0
+PRODID:-//Mozilla.org/NONSGML Mozilla Contact v1//EN
+UID:b8e1d0a2-6f3c-4a5b-8d9e-0f1a2b3c4d5e
+FN:Li Wei
+N:Li;Wei;;;
+EMAIL;PREF=1;TYPE=work:li.wei@example.org
+TEL;VALUE=TEXT;TYPE=cell:+86 138 0013 8000
+TEL;VALUE=uri;TYPE="work,voice":tel:+86-10-1234-5678
+BDAY;VALUE=DATE:--0229
+PHOTO:data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADU
+ lEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==
+ADR;TYPE=home:;;88 Jianguo Road;Beijing;;100022;China
+NOTE:4.0 card
+END:VCARD

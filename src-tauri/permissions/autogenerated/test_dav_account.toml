@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-test-dav-account"
+description = "Enables the test_dav_account command without any pre-configured scope."
+commands.allow = ["test_dav_account"]
+
+[[permission]]
+identifier = "deny-test-dav-account"
+description = "Denies the test_dav_account command without any pre-configured scope."
+commands.deny = ["test_dav_account"]

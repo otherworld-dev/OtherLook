@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-find-thunderbird-profiles"
+description = "Enables the find_thunderbird_profiles command without any pre-configured scope."
+commands.allow = ["find_thunderbird_profiles"]
+
+[[permission]]
+identifier = "deny-find-thunderbird-profiles"
+description = "Denies the find_thunderbird_profiles command without any pre-configured scope."
+commands.deny = ["find_thunderbird_profiles"]

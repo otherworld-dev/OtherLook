@@ -1,0 +1,432 @@
+/* Otherworld: the studio's own look, in the Other family palette, after Annwn, the Welsh
+   Otherworld. Slate frames the window top and bottom, as on the family's icon tiles; slate
+   blue, OtherLook's ring colour, is the accent; chalk and stone warm the panes. On light the
+   accent is the deep slate blue wherever text sits on it or it is text, so every pairing
+   passes AA; on dark it is the ring colour itself, lifted a shade for text. The studio red
+   (oxblood, russet lifted on dark) is kept for the few things that must stop you: flags,
+   overdue, the now line. Instrument Sans for the interface, Inter Tight (the brand's
+   wordmark face) for the titles that carry a voice (subjects, names, headings). Calendar
+   colours are evened out in OKLCH so any palette sits together.
+
+   Family: slate #23262B, tile #33373C to #1E2124, chalk #F4F0E8, stone #ECE6DB, mid-greys
+   #5A5650 (on light) and #A8A39A (on dark), moss #6E7F3E, oxblood #A63A2B, russet #C8553D.
+   OtherLook: slate blue #6A92BC (ring, accent on dark; 3.1:1 on the light background, so
+   decoration only on light), deep slate blue #34597F (accent on light; 6.9:1 on the light
+   background). Moss is 4.2:1 as text on light, so success text there is a darker moss. */
+
+:root[data-look="otherworld"]:not([data-theme="dark"]) {
+  --ink: #23262b;
+
+  --accent: #34597f;
+  --accent-hover: #2b4a6a;
+  --accent-press: #233d57;
+  --accent-fg: #ffffff;
+  --accent-text: #34597f;
+  --accent-soft: #e6edf5;
+  --accent-tint: #f2f5f8;
+  --accent-rule: #34597f;
+
+  --strip: var(--ink);
+  --strip-fg: #f4f0e8;
+  --strip-fg-dim: #c9c3b8;
+  --strip-hover: rgba(244, 240, 232, 0.1);
+
+  --bg: #faf8f3;
+  --bg-pane: #ece6db;
+  --bg-ribbon: #f7f4ee;
+  --bg-sunken: #ece6db;
+  --bg-input: #fdfcf9;
+  --bg-group: #f4f0e8;
+
+  --fg: #23262b;
+  --fg-2: #3a3d42;
+  --fg-3: #5a5650;
+  --fg-4: #5f5b54;
+  --fg-disabled: #b2aca2;
+
+  --border: #ddd6c9;
+  --border-strong: #c2baab;
+  --divider: #e6e0d4;
+  --input-border: #ccc4b5;
+  --input-border-bottom: #5a5650;
+
+  --hover: #e8e2d6;
+  --press: #ddd5c7;
+  --sel: #dce6f0;
+  --sel-hover: #cfdcea;
+  --sel-inactive: #e2dccf;
+  --focus-ring: #34597f;
+
+  --unread-bar: #34597f;
+  --flag: #a63a2b;
+  --danger: #a63a2b;
+  --danger-bg: #f6e3df;
+  --danger-sel: var(--danger);
+  --success: #5d6b33;
+
+  --menu-bg: #fdfcf9;
+  --scroll-thumb: #c9c1b3;
+  --scroll-thumb-hover: #9a9387;
+  --shadow-menu: 0 8px 18px rgba(35, 38, 43, 0.14), 0 0 1px rgba(35, 38, 43, 0.3);
+  --shadow-dialog: 0 24px 56px rgba(35, 38, 43, 0.22), 0 0 1px rgba(35, 38, 43, 0.3);
+  --scrim: rgba(35, 38, 43, 0.4);
+}
+
+:root[data-look="otherworld"][data-theme="dark"] {
+  --ink: #1e2124;
+
+  --accent: #6a92bc;
+  --accent-hover: #84a7cb;
+  --accent-press: #557da6;
+  --accent-fg: #23262b;
+  --accent-text: #8fb0d2;
+  --accent-soft: #2a3440;
+  --accent-tint: #262a30;
+  --accent-rule: #6a92bc;
+
+  --strip: var(--ink);
+  --strip-fg: #f4f0e8;
+  --strip-fg-dim: #a8a39a;
+  --strip-hover: rgba(244, 240, 232, 0.08);
+
+  --bg: #23262b;
+  --bg-pane: #202327;
+  --bg-ribbon: #272a30;
+  --bg-sunken: #1b1d21;
+  --bg-input: #2b2e34;
+  --bg-group: #292c32;
+
+  --fg: #f4f0e8;
+  --fg-2: #dad5cc;
+  --fg-3: #a8a39a;
+  --fg-4: #a6a198;
+  --fg-disabled: #5a5650;
+
+  --border: #33363c;
+  --border-strong: #464a51;
+  --divider: #2c2f34;
+  --input-border: #464a51;
+  --input-border-bottom: #a8a39a;
+
+  --hover: #2c2f35;
+  --press: #363940;
+  --sel: #29343f;
+  --sel-hover: #2d3946;
+  --sel-inactive: #34373d;
+  --focus-ring: #6a92bc;
+
+  --unread-bar: #6a92bc;
+  --flag: #e0806a;
+  --danger: #e0806a;
+  --danger-bg: #3a2420;
+  --danger-sel: #ec9a86;
+  --success: #9db05e;
+
+  --menu-bg: #2b2e34;
+  --scroll-thumb: #464a51;
+  --scroll-thumb-hover: #5a5e66;
+  --shadow-menu: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 1px rgba(244, 240, 232, 0.14);
+  --shadow-dialog: 0 24px 56px rgba(0, 0, 0, 0.6), 0 0 1px rgba(244, 240, 232, 0.16);
+}
+
+:root[data-look="otherworld"] {
+  --r-sm: 2px;
+  --r: 3px;
+  --r-lg: 4px;
+  --r-xl: 6px;
+  --font-ui: "OL Instrument Sans", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  --font-display: "OL Inter Tight", "OL Instrument Sans", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --icon-weight: 1;
+  --icon-weight-lg: 1.04;
+}
+
+:root[data-look="otherworld"] body {
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+/* Titles with a voice: the brand face, set a size up and a little tighter. */
+:root[data-look="otherworld"] :is(.rp .subject, .cal-main > .bar h2, article.card h2, .tasks .top h2, aside.detail h2, .dialog > header h2) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+:root[data-look="otherworld"] .rp .subject {
+  font-size: 20px;
+  line-height: 1.25;
+}
+:root[data-look="otherworld"] .cal-main > .bar h2 {
+  font-size: 21px;
+}
+:root[data-look="otherworld"] article.card h2 {
+  font-size: 28px;
+  letter-spacing: -0.015em;
+}
+:root[data-look="otherworld"] .tasks .top h2 {
+  font-size: 18px;
+}
+:root[data-look="otherworld"] aside.detail h2 {
+  font-size: 20px;
+}
+:root[data-look="otherworld"] .dialog > header h2 {
+  font-size: 20px;
+}
+
+/* Scrollbars: slim, warm grey. */
+:root[data-look="otherworld"] ::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+:root[data-look="otherworld"] ::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 6px;
+}
+
+/* Ribbon: the ink strip; the open tab is a light card with a slate blue rule along its top. */
+:root[data-look="otherworld"] .ribbon .tab {
+  border-radius: var(--r) var(--r) 0 0;
+}
+:root[data-look="otherworld"] .ribbon .tab.on {
+  color: var(--fg);
+  box-shadow: inset 0 2px 0 var(--accent-rule);
+}
+:root[data-look="otherworld"] .ribbon .tab.file {
+  letter-spacing: 0.01em;
+}
+:root[data-look="otherworld"] .ribbon .gname {
+  color: var(--fg-4);
+}
+:root[data-look="otherworld"] .ribbon .rb {
+  border-radius: var(--r);
+}
+:root[data-look="otherworld"] .ribbon .rb.pressed {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+:root[data-look="otherworld"] .ribbon .group + .group::before {
+  background: var(--border);
+}
+
+/* Folder pane and side lists: a full-height slate blue bar on the selection, counts in
+   slate blue. */
+:root[data-look="otherworld"] .pane .folder.sel::before {
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+}
+:root[data-look="otherworld"] .left :is(.head, button.h) {
+  color: var(--fg-2);
+}
+:root[data-look="otherworld"] .left .side .row.on {
+  position: relative;
+}
+:root[data-look="otherworld"] .left .side .row.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+}
+
+/* Message list: group headings in slate blue, the unread sender in full ink. */
+:root[data-look="otherworld"] [data-msglist] .group {
+  color: var(--accent-text);
+}
+:root[data-look="otherworld"] [data-msglist] .unread .from {
+  font-weight: 650;
+}
+:root[data-look="otherworld"] [data-msglist] .card .l1 .from {
+  font-size: 13.5px;
+}
+:root[data-look="otherworld"] [data-msglist] :is(.tcount, .where, .back) {
+  border-radius: var(--r);
+}
+
+/* Reading pane. */
+:root[data-look="otherworld"] .rp .act {
+  border-radius: var(--r);
+}
+:root[data-look="otherworld"] .rp .att {
+  border-radius: var(--r-lg);
+}
+
+/* Persona colours, calmer: the same hues at lower saturation. */
+:root[data-look="otherworld"] .avatar:not(img, :has(img)) {
+  filter: saturate(0.72);
+}
+:root[data-look="otherworld"] .bcv .band {
+  filter: saturate(0.72);
+}
+:root[data-look="otherworld"] :is(.tasks, aside.detail) .sw {
+  filter: saturate(0.7) brightness(0.95);
+}
+
+/* Shared controls. */
+:root[data-look="otherworld"] :is(.btn, .input, .select) {
+  border-radius: var(--r);
+}
+:root[data-look="otherworld"] .btn.primary {
+  font-weight: 600;
+}
+
+/* Dialogs. */
+:root[data-look="otherworld"] .dialog {
+  border-radius: var(--r-xl);
+}
+:root[data-look="otherworld"] .dialog > header {
+  padding-top: 18px;
+}
+
+/* Calendar: today marked in slate blue, the now line in studio red, and every calendar colour
+   brought to one lightness and chroma in OKLCH so the week reads as one palette. */
+:root[data-look="otherworld"] .tg .now,
+:root[data-look="otherworld"] .tg .now::before {
+  background: var(--flag);
+}
+:root[data-look="otherworld"] .tg .dh.today {
+  box-shadow: inset 0 3px 0 var(--accent-rule);
+}
+@supports (color: oklch(from red l c h)) {
+  :root[data-look="otherworld"] .ce {
+    --ce-c: oklch(from var(--c) 0.56 0.11 h);
+    --ce-bar: var(--ce-c);
+    --ce-fill: color-mix(in oklch, var(--ce-c) 13%, var(--bg));
+    --ce-fill-hover: color-mix(in oklch, var(--ce-c) 20%, var(--bg));
+    --ce-line: color-mix(in oklch, var(--ce-c) 34%, var(--bg));
+    --ce-strong: oklch(from var(--c) 0.42 0.1 h);
+  }
+  :root[data-look="otherworld"][data-theme="dark"] .ce {
+    --ce-c: oklch(from var(--c) 0.7 0.11 h);
+    --ce-fill: color-mix(in oklch, var(--ce-c) 22%, var(--bg));
+    --ce-fill-hover: color-mix(in oklch, var(--ce-c) 30%, var(--bg));
+    --ce-line: color-mix(in oklch, var(--ce-c) 42%, var(--bg));
+    --ce-strong: oklch(from var(--c) 0.8 0.09 h);
+  }
+  :root[data-look="otherworld"] .ce.tentative::before,
+  :root[data-look="otherworld"] .ce.needs::before {
+    background: repeating-linear-gradient(-45deg, var(--ce-c) 0 2px, var(--bg) 2px 4.5px);
+  }
+  :root[data-look="otherworld"] .side .box {
+    border-color: oklch(from var(--c) 0.56 0.11 h);
+  }
+  :root[data-look="otherworld"] .side .box.on {
+    background: oklch(from var(--c) 0.56 0.11 h);
+  }
+}
+:root[data-look="otherworld"] .ce {
+  border-radius: var(--r);
+}
+
+/* Contacts and tasks. */
+:root[data-look="otherworld"] article.card .chip {
+  border-radius: var(--r);
+}
+:root[data-look="otherworld"] :is(.tasks, .people) .th {
+  background: var(--bg-pane);
+}
+:root[data-look="otherworld"] .tasks .gh {
+  color: var(--accent-text);
+}
+
+/* Status bar: the slate band again, so the window is framed top and bottom. */
+:root[data-look="otherworld"] .status {
+  border-top: 0;
+  background: var(--strip);
+  color: var(--strip-fg-dim);
+}
+:root[data-look="otherworld"] .status :is(.dim, .sync) {
+  color: var(--strip-fg-dim);
+}
+:root[data-look="otherworld"] .status .late,
+:root[data-look="otherworld"] .status :is(.sync.offline, .sync.error) {
+  color: #f0a08c;
+}
+:root[data-look="otherworld"] .status .sample {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-radius: var(--r);
+  color: var(--strip-fg-dim);
+}
+:root[data-look="otherworld"] .status .spinner {
+  color: var(--strip-fg);
+}
+
+/* What you write keeps the plain system face: the brand is the window, not your mail. */
+:root[data-look="otherworld"] [contenteditable="true"] {
+  font-family: "Segoe UI Variable Text", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+}
+
+/* AA on the selection: the folder account suffix. */
+:root[data-look="otherworld"] .pane .folder.sel .suffix {
+  color: var(--fg-3);
+}
+
+/* ---- Every other surface ------------------------------------------------------------ */
+
+/* More titles with a voice: backstage pages, business-card names, the contact editor's
+   card, the phone's bar title. */
+:root[data-look="otherworld"] :is(.stage h1, .bcv .nm, .bcard .bname) {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+:root[data-look="otherworld"] .stage h1 {
+  font-size: 28px;
+}
+:root[data-look="otherworld"] .bcv .nm {
+  font-size: 15px;
+}
+
+/* The contact editor's card preview sits on white paper in both themes: deep slate blue
+   ink on it. */
+:root[data-look="otherworld"] .bcard :is(.bname, .bsmall.link) {
+  color: #34597f;
+}
+
+/* Window ribbons (appointment, meeting): the open tab carries the slate blue rule. */
+:root[data-look="otherworld"] .win .tab.on {
+  color: var(--fg);
+  box-shadow: inset 0 2px 0 var(--accent-rule);
+}
+
+/* Backstage: the slate panel; in dark a blue-tinted slate so it still reads as the frame. */
+:root[data-look="otherworld"][data-theme="dark"] .stage nav {
+  background: #272e36;
+}
+:root[data-look="otherworld"] .stage nav .item.on {
+  box-shadow: inset 3px 0 0 var(--accent-rule);
+}
+
+/* Calendar colours evened wherever they appear, not only on the grid. */
+@supports (color: oklch(from red l c h)) {
+  :root[data-look="otherworld"] :is(.tip[role="tooltip"], .inv .cf, .win .sa) {
+    --ev: oklch(from var(--c) 0.56 0.11 h);
+  }
+  :root[data-look="otherworld"][data-theme="dark"] :is(.tip[role="tooltip"], .inv .cf, .win .sa) {
+    --ev: oklch(from var(--c) 0.7 0.11 h);
+  }
+  :root[data-look="otherworld"] .tip[role="tooltip"] {
+    border-top-color: var(--ev);
+  }
+  :root[data-look="otherworld"] :is(.tip[role="tooltip"] .sw, .inv .cf .sw, .win .sa:not(.tentative, .oof, .free)) {
+    background: var(--ev);
+  }
+}
+/* Swatches drawn straight from a colour: calmed the same way as the task lists. */
+:root[data-look="otherworld"] :is(.win .cbox, .todo .bar) {
+  filter: saturate(0.7) brightness(0.95);
+}
+
+/* The month view's day popover: the date in the brand face, like the view's own title. */
+:root[data-look="otherworld"] .pop .pn {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Phone layout: the bar title in the brand face. */
+:root[data-look="otherworld"] .m-bar h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}

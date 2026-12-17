@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-message-by-message-id"
+description = "Enables the message_by_message_id command without any pre-configured scope."
+commands.allow = ["message_by_message_id"]
+
+[[permission]]
+identifier = "deny-message-by-message-id"
+description = "Denies the message_by_message_id command without any pre-configured scope."
+commands.deny = ["message_by_message_id"]

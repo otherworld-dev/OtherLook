@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Certificate authorities trusted for connections Android checks (IMAP, Nextcloud and
+     sign-in go through Android's verifier, see crates/engine/src/tls_android.rs): the
+     system's, and ones the user installed, for a company or home server with its own CA. -->
+<network-security-config>
+  <base-config cleartextTrafficPermitted="false">
+    <trust-anchors>
+      <certificates src="system" />
+      <certificates src="user" />
+    </trust-anchors>
+  </base-config>
+</network-security-config>

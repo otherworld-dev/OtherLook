@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: a way to run the background mail check from adb (see DebugCheckNow). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name=".DebugCheckNow" android:exported="true" />
+    </application>
+</manifest>

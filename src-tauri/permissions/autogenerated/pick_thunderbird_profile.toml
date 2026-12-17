@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pick-thunderbird-profile"
+description = "Enables the pick_thunderbird_profile command without any pre-configured scope."
+commands.allow = ["pick_thunderbird_profile"]
+
+[[permission]]
+identifier = "deny-pick-thunderbird-profile"
+description = "Denies the pick_thunderbird_profile command without any pre-configured scope."
+commands.deny = ["pick_thunderbird_profile"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-import-thunderbird-signature"
+description = "Enables the import_thunderbird_signature command without any pre-configured scope."
+commands.allow = ["import_thunderbird_signature"]
+
+[[permission]]
+identifier = "deny-import-thunderbird-signature"
+description = "Denies the import_thunderbird_signature command without any pre-configured scope."
+commands.deny = ["import_thunderbird_signature"]

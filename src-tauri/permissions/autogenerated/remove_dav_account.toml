@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-remove-dav-account"
+description = "Enables the remove_dav_account command without any pre-configured scope."
+commands.allow = ["remove_dav_account"]
+
+[[permission]]
+identifier = "deny-remove-dav-account"
+description = "Denies the remove_dav_account command without any pre-configured scope."
+commands.deny = ["remove_dav_account"]

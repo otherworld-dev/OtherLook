@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sync-new-recovery-key"
+description = "Enables the sync_new_recovery_key command without any pre-configured scope."
+commands.allow = ["sync_new_recovery_key"]
+
+[[permission]]
+identifier = "deny-sync-new-recovery-key"
+description = "Denies the sync_new_recovery_key command without any pre-configured scope."
+commands.deny = ["sync_new_recovery_key"]

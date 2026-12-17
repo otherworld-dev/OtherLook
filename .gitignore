@@ -1,0 +1,24 @@
+target/
+node_modules/
+dist/
+.superpowers/
+*.db
+*.db-wal
+*.db-shm
+src-tauri/gen/*
+!src-tauri/gen/android/
+.playwright-mcp/
+
+# Private docs live in Collectives (Products/OtherLook), never in the repo.
+docs/superpowers/
+docs/release/
+
+# Signing keys never belong in the repository.
+*.jks
+*.keystore
+keystore.properties
+
+# Claude
+.claude/
+CLAUDE.md
+.mcp.json

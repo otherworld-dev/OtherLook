@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sync-dav-now"
+description = "Enables the sync_dav_now command without any pre-configured scope."
+commands.allow = ["sync_dav_now"]
+
+[[permission]]
+identifier = "deny-sync-dav-now"
+description = "Denies the sync_dav_now command without any pre-configured scope."
+commands.deny = ["sync_dav_now"]

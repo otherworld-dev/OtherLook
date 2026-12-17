@@ -1,0 +1,305 @@
+/* Classic: Outlook 2019/2021 with the rough edges taken off.
+   Same blue identity and structure. Neutral greys with no colour cast, every text tier at
+   WCAG AA, Segoe UI Light for the big titles as Office used it, crisper 2 px corners,
+   lighter large icons, and Office "Black" for dark. */
+
+:root[data-look="classic"]:not([data-theme="dark"]) {
+  --accent: #0f6cbd;
+  --accent-hover: #115ea3;
+  --accent-press: #0c3b5e;
+  --accent-text: #0c5ea8;
+  --accent-soft: #e8f2fb;
+  --accent-tint: #f2f8fd;
+
+  --strip: #0f6cbd;
+  --strip-fg: #ffffff;
+  --strip-fg-dim: rgba(255, 255, 255, 0.9);
+  --strip-hover: rgba(255, 255, 255, 0.14);
+
+  --bg: #ffffff;
+  --bg-pane: #fafafa;
+  --bg-ribbon: #f5f5f5;
+  --bg-sunken: #f2f2f2;
+  --bg-group: #f7f7f7;
+
+  --fg: #1f1f1f;
+  --fg-2: #3b3b3b;
+  --fg-3: #595959;
+  --fg-4: #6b6b6b;
+  --fg-disabled: #a6a6a6;
+
+  --border: #dadada;
+  --border-strong: #b8b8b8;
+  --divider: #e8e8e8;
+  --input-border: #bdbdbd;
+  --input-border-bottom: #bdbdbd;
+
+  --hover: #eeeeee;
+  --press: #e0e0e0;
+  --sel: #cce4f7;
+  --sel-hover: #c2def5;
+  --sel-inactive: #e3e3e3;
+
+  --scroll-thumb: #c2c2c2;
+  --scroll-thumb-hover: #8f8f8f;
+  --shadow-menu: 0 4px 12px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.1);
+  --shadow-dialog: 0 16px 40px rgba(0, 0, 0, 0.24), 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+:root[data-look="classic"][data-theme="dark"] {
+  --accent: #1d6fc0;
+  --accent-hover: #2a7fd2;
+  --accent-press: #175a9c;
+  --accent-text: #6cb4f7;
+  --accent-soft: #1d2e40;
+  --accent-tint: #212a33;
+
+  --strip: #1b1b1b;
+  --strip-fg: #f2f2f2;
+  --strip-fg-dim: #c8c8c8;
+  --strip-hover: rgba(255, 255, 255, 0.08);
+
+  --bg: #1f1f1f;
+  --bg-pane: #252525;
+  --bg-ribbon: #2b2b2b;
+  --bg-sunken: #191919;
+  --bg-input: #2e2e2e;
+  --bg-group: #2b2b2b;
+
+  --fg: #f0f0f0;
+  --fg-2: #d4d4d4;
+  --fg-3: #b0b0b0;
+  --fg-4: #9a9a9a;
+  --fg-disabled: #5e5e5e;
+
+  --border: #3a3a3a;
+  --border-strong: #545454;
+  --divider: #303030;
+  --input-border: #555555;
+  --input-border-bottom: #555555;
+
+  --hover: #323232;
+  --press: #3d3d3d;
+  --sel: #23415f;
+  --sel-hover: #25445f;
+  --sel-inactive: #3a3a3a;
+  --focus-ring: #6cb4f7;
+
+  --unread-bar: #4ea1f1;
+  --menu-bg: #2b2b2b;
+  --scroll-thumb: #4d4d4d;
+  --scroll-thumb-hover: #6e6e6e;
+}
+
+:root[data-look="classic"] {
+  --r-sm: 2px;
+  --r: 2px;
+  --r-lg: 3px;
+  --r-xl: 4px;
+  --icon-weight: 0.95;
+  --icon-weight-lg: 0.92;
+}
+
+/* Focus: the Office double ring on controls, so it reads on any fill. */
+:root[data-look="classic"] :is(button, .btn, input, select, textarea):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 3px var(--bg);
+}
+
+/* Scrollbars: slimmer and flatter, darker on hover. */
+:root[data-look="classic"] ::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+:root[data-look="classic"] ::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 3px;
+}
+:root[data-look="classic"] ::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+
+/* Shared controls: crisp 2 px corners, as Office 2019 drew them. */
+:root[data-look="classic"] .btn,
+:root[data-look="classic"] .input,
+:root[data-look="classic"] .select {
+  border-radius: 2px;
+}
+:root[data-look="classic"] .input:focus,
+:root[data-look="classic"] .select:focus {
+  border: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  padding-bottom: 0;
+}
+
+/* Big titles in Segoe UI Light, the Office 2013-2019 voice. */
+:root[data-look="classic"] :is(.cal-main > .bar h2, article.card h2) {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+:root[data-look="classic"] .cal-main > .bar h2 {
+  font-size: 20px;
+}
+:root[data-look="classic"] article.card h2 {
+  font-size: 28px;
+}
+:root[data-look="classic"] :is(.rp .subject, aside.detail h2, .dialog > header h2) {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+}
+:root[data-look="classic"] .dialog > header h2 {
+  font-size: 17px;
+}
+
+/* Ribbon: a quieter strip, full-height group rules, labels at AA. */
+:root[data-look="classic"] .ribbon .tab {
+  border-radius: 2px 2px 0 0;
+}
+:root[data-look="classic"] .ribbon .tab.on {
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+:root[data-look="classic"] .ribbon .group + .group::before {
+  top: 4px;
+  bottom: 4px;
+  background: var(--border);
+}
+:root[data-look="classic"] .ribbon .gname {
+  color: var(--fg-3);
+  letter-spacing: 0.01em;
+}
+:root[data-look="classic"] .ribbon .rb {
+  border-radius: 2px;
+}
+:root[data-look="classic"] .ribbon .rb:hover:not(:disabled) {
+  border-color: var(--border);
+}
+:root[data-look="classic"] .ribbon .rb.pressed {
+  background: var(--sel);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+:root[data-look="classic"] .ribbon .find {
+  border-radius: 2px;
+}
+
+/* Folder pane: full-height selection bar, square edges. */
+:root[data-look="classic"] .pane .folder.sel::before {
+  top: 0;
+  bottom: 0;
+  border-radius: 0;
+}
+
+/* Message list: group headings on a faint band; selection keeps its square edge. */
+:root[data-look="classic"] [data-msglist] .group {
+  background: var(--bg-pane);
+  color: var(--fg-2);
+}
+:root[data-look="classic"] [data-msglist] .group:hover {
+  background: var(--hover);
+}
+:root[data-look="classic"] [data-msglist] .msg.focus.sel {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+:root[data-look="classic"] [data-msglist] .tcount,
+:root[data-look="classic"] [data-msglist] .where,
+:root[data-look="classic"] [data-msglist] .back {
+  border-radius: 2px;
+}
+
+/* Reading pane: square command buttons, attachments as Office tiles. */
+:root[data-look="classic"] .rp .act,
+:root[data-look="classic"] .rp .att {
+  border-radius: 2px;
+}
+:root[data-look="classic"] .rp .act:not(.icon) {
+  border-color: var(--border);
+}
+
+/* Dialogs: tighter corner and the classic footer band. */
+:root[data-look="classic"] .dialog {
+  border-radius: var(--r-xl);
+}
+:root[data-look="classic"] .dialog > header {
+  padding-top: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--divider);
+}
+:root[data-look="classic"] .dialog > .body > .wrap {
+  border-top: 0;
+}
+:root[data-look="classic"] .dialog > footer {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-top: 1px solid var(--divider);
+  background: var(--bg-pane);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+}
+
+/* Calendar: Outlook's square event blocks, solid hour rules. */
+:root[data-look="classic"] .ce {
+  border-radius: 1px;
+}
+:root[data-look="classic"] .tg .dh .dn {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 22px;
+}
+
+/* Tasks and contacts: column headers on the pane colour, like Outlook's table views. */
+:root[data-look="classic"] .tasks .th,
+:root[data-look="classic"] .people .th {
+  background: var(--bg-pane);
+}
+:root[data-look="classic"] .tasks .tag,
+:root[data-look="classic"] aside.detail .tag {
+  border-radius: 2px;
+}
+:root[data-look="classic"] article.card .chip {
+  border-radius: 2px;
+}
+
+/* Status bar: one hairline, quieter text. */
+:root[data-look="classic"] .status {
+  color: var(--fg-3);
+}
+:root[data-look="classic"] .status .sample {
+  border-radius: 2px;
+}
+
+/* AA on the selection: the folder account suffix. */
+:root[data-look="classic"] .pane .folder.sel .suffix {
+  color: var(--fg-3);
+}
+
+/* ---- Every other surface ------------------------------------------------------------ */
+
+/* Backstage titles in Segoe UI Light, as Office's File pages set them. */
+:root[data-look="classic"] .stage h1 {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 30px;
+}
+
+/* The current backstage page a shade darker than the strip, so white text keeps AA. */
+:root[data-look="classic"] .stage nav .item.on {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+/* Menus: Office's flat list, the highlight running the full width. */
+:root[data-look="classic"] .menu {
+  padding: 3px 0;
+}
+:root[data-look="classic"] .menu .item {
+  border-radius: 0;
+}
+
+/* Window ribbons (appointment, meeting): the open tab as a crisp cut-out. */
+:root[data-look="classic"] .win .tab.on {
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.06);
+}
+
+/* Business cards: Outlook's square card with a hairline. */
+:root[data-look="classic"] .bcv .card {
+  box-shadow: none;
+}

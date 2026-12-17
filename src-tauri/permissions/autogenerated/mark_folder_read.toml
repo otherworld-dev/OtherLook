@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mark-folder-read"
+description = "Enables the mark_folder_read command without any pre-configured scope."
+commands.allow = ["mark_folder_read"]
+
+[[permission]]
+identifier = "deny-mark-folder-read"
+description = "Denies the mark_folder_read command without any pre-configured scope."
+commands.deny = ["mark_folder_read"]

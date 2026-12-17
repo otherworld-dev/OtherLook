@@ -1,0 +1,148 @@
+/* Corner radii, which each look sets: small (chips, tags), control (buttons, inputs, rows),
+   large (cards, menus, popovers) and window (dialogs, editors). */
+:root {
+  --r-sm: 3px;
+  --r: 4px;
+  --r-lg: 6px;
+  --r-xl: 8px;
+}
+
+/* Colour tokens. Light is classic Outlook "Colourful": a blue tab strip over a near-white
+   ribbon. Dark keeps the same structure with cool charcoal surfaces. --danger-sel is red
+   text on a hovered or selected row (an overdue date, high importance, a draft mark), a
+   shade further from the highlight than --danger so it keeps AA there. --warning is amber
+   text for things that need a look but haven't failed (an Outbox message that may have been
+   sent, or is held), and --warning-sel is the same on a hovered or selected row. */
+
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --accent: #0f6cbd;
+  --accent-hover: #115ea3;
+  --accent-press: #0c3b5e;
+  --accent-fg: #ffffff;
+  --accent-text: #0f6cbd;
+  --accent-soft: #ebf3fc;
+  --accent-tint: #f3f8fd;
+
+  --strip: #0f6cbd;
+  --strip-fg: #ffffff;
+  --strip-fg-dim: rgba(255, 255, 255, 0.86);
+  --strip-hover: rgba(255, 255, 255, 0.16);
+
+  --bg: #ffffff;
+  --bg-pane: #fafafa;
+  --bg-ribbon: #fafafa;
+  --bg-sunken: #f3f3f3;
+  --bg-input: #ffffff;
+  --bg-group: #f7f7f7;
+
+  --fg: #242424;
+  --fg-2: #424242;
+  --fg-3: #616161;
+  --fg-4: #8a8a8a;
+  --fg-disabled: #bdbdbd;
+
+  --border: #e0e0e0;
+  --border-strong: #c7c7c7;
+  --divider: #ededed;
+  --input-border: #d1d1d1;
+  --input-border-bottom: #616161;
+
+  --hover: #f0f0f0;
+  --press: #e0e0e0;
+  --sel: #cfe4fa;
+  --sel-hover: #bcdaf8;
+  --sel-inactive: #e6e6e6;
+  --focus-ring: #0f6cbd;
+
+  --unread-bar: #0f6cbd;
+  --flag: #c50f1f;
+  --danger: #c50f1f;
+  --danger-bg: #fde7e9;
+  --danger-sel: #b10e1c;
+  --warning: #8a5a00;
+  --warning-sel: #7d5200;
+  --success: #107c10;
+
+  --info-bg: #fff4ce;
+  --info-border: #f0d68a;
+  --info-fg: #3b2e00;
+
+  --menu-bg: #ffffff;
+  --shadow-menu: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
+  --shadow-dialog: 0 24px 48px rgba(0, 0, 0, 0.22), 0 0 8px rgba(0, 0, 0, 0.12);
+  --scrim: rgba(0, 0, 0, 0.32);
+
+  --paper: #ffffff;
+  --event-fg: #ffffff;
+  --scroll-thumb: #c4c4c4;
+  --scroll-thumb-hover: #a6a6a6;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: #2886de;
+  --accent-hover: #3c97e8;
+  --accent-press: #1a6bb5;
+  --accent-fg: #ffffff;
+  --accent-text: #62abf5;
+  --accent-soft: #1b2b3d;
+  --accent-tint: #1d2530;
+
+  --strip: #1b1c1f;
+  --strip-fg: #f2f2f2;
+  --strip-fg-dim: #c4c6cc;
+  --strip-hover: rgba(255, 255, 255, 0.08);
+
+  --bg: #222327;
+  --bg-pane: #1d1e21;
+  --bg-ribbon: #26272b;
+  --bg-sunken: #19191c;
+  --bg-input: #2b2c31;
+  --bg-group: #28292e;
+
+  --fg: #ececee;
+  --fg-2: #d2d3d7;
+  --fg-3: #a9abb2;
+  --fg-4: #858790;
+  --fg-disabled: #5c5e66;
+
+  --border: #35363c;
+  --border-strong: #4a4b52;
+  --divider: #2d2e33;
+  --input-border: #45464d;
+  --input-border-bottom: #8b8d96;
+
+  --hover: #2d2e33;
+  --press: #393a40;
+  --sel: #1f3a57;
+  --sel-hover: #24456a;
+  --sel-inactive: #34353b;
+  --focus-ring: #62abf5;
+
+  --unread-bar: #4ea1f1;
+  --flag: #f1707b;
+  --danger: #f1707b;
+  --danger-bg: #3e1f23;
+  --danger-sel: #ff9ea6;
+  --warning: #e0a93c;
+  --warning-sel: #f0c060;
+  --success: #6ccb5f;
+
+  --info-bg: #3a3317;
+  --info-border: #5a4d1c;
+  --info-fg: #f4e3a6;
+
+  --menu-bg: #2b2c31;
+  --shadow-menu: 0 8px 20px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.12);
+  --shadow-dialog: 0 24px 56px rgba(0, 0, 0, 0.6), 0 0 1px rgba(255, 255, 255, 0.16);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --paper: #ffffff;
+  --event-fg: #ffffff;
+  --scroll-thumb: #4a4b52;
+  --scroll-thumb-hover: #5c5e66;
+}

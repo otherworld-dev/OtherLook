@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-edit-scheduled"
+description = "Enables the edit_scheduled command without any pre-configured scope."
+commands.allow = ["edit_scheduled"]
+
+[[permission]]
+identifier = "deny-edit-scheduled"
+description = "Denies the edit_scheduled command without any pre-configured scope."
+commands.deny = ["edit_scheduled"]

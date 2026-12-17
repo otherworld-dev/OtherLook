@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recent-mail-with"
+description = "Enables the recent_mail_with command without any pre-configured scope."
+commands.allow = ["recent_mail_with"]
+
+[[permission]]
+identifier = "deny-recent-mail-with"
+description = "Denies the recent_mail_with command without any pre-configured scope."
+commands.deny = ["recent_mail_with"]

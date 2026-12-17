@@ -1,0 +1,580 @@
+/* Fluent (the default look): the classic layout dressed in the newer Fluent skin of Outlook.
+   The window is a tinted, Mica-like backdrop; the ribbon commands, the message list, the
+   reading pane and the main view of each section float on it as white cards with an 8 px
+   corner and a soft two-layer shadow. Selection is a rounded pill with a short accent
+   indicator, tabs are underlined rather than cut out, and icons are a touch lighter. */
+
+:root[data-look="fluent"]:not([data-theme="dark"]) {
+  --mica: #eceff4;
+  --card-shadow: 0 0 2px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+
+  --accent: #0f6cbd;
+  --accent-hover: #115ea3;
+  --accent-press: #0c3b5e;
+  --accent-text: #0c5ea8;
+  --accent-soft: #e6f0fb;
+  --accent-tint: #f3f8fd;
+
+  --strip: var(--mica);
+  --strip-fg: #1a1a1a;
+  --strip-fg-dim: #424242;
+  --strip-hover: rgba(0, 0, 0, 0.05);
+
+  --bg: #ffffff;
+  --bg-pane: var(--mica);
+  --bg-ribbon: var(--mica);
+  --bg-sunken: #f5f6f8;
+  --bg-group: #f7f8fa;
+
+  --fg: #1a1a1a;
+  --fg-2: #3a3a3a;
+  --fg-3: #575c63;
+  --fg-4: #61666e;
+  --fg-disabled: #b0b4ba;
+
+  --border: #e1e4e9;
+  --border-strong: #c6cbd2;
+  --divider: #edeff2;
+  --input-border: #d1d5db;
+  --input-border-bottom: #616161;
+
+  --hover: rgba(0, 0, 0, 0.045);
+  --press: rgba(0, 0, 0, 0.085);
+  --sel: #d7e6f8;
+  --sel-hover: #cadcf4;
+  --sel-inactive: #e4e7eb;
+
+  --scroll-thumb: #b8bdc4;
+  --scroll-thumb-hover: #8a9099;
+  --shadow-menu: 0 8px 16px rgba(0, 0, 0, 0.12), 0 0 2px rgba(0, 0, 0, 0.12);
+  --shadow-dialog: 0 32px 64px rgba(0, 0, 0, 0.2), 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+:root[data-look="fluent"][data-theme="dark"] {
+  --mica: #1c1f24;
+  --card-shadow: 0 0 2px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.4);
+
+  --accent: #2271c3;
+  --accent-hover: #2d80d6;
+  --accent-press: #1b5c9f;
+  --accent-text: #6cb2f7;
+  --accent-soft: #1e3247;
+  --accent-tint: #222b36;
+
+  --strip: var(--mica);
+  --strip-fg: #f3f3f3;
+  --strip-fg-dim: #c9ccd1;
+  --strip-hover: rgba(255, 255, 255, 0.06);
+
+  --bg: #272a30;
+  --bg-pane: var(--mica);
+  --bg-ribbon: var(--mica);
+  --bg-sunken: #202328;
+  --bg-input: #2e3238;
+  --bg-group: #2c3036;
+
+  --fg: #f3f3f3;
+  --fg-2: #d6d9dd;
+  --fg-3: #b1b6bd;
+  --fg-4: #9aa0a8;
+  --fg-disabled: #5d626a;
+
+  --border: #363a41;
+  --border-strong: #4c5159;
+  --divider: #31353b;
+  --input-border: #464b53;
+  --input-border-bottom: #9aa0a8;
+
+  --hover: rgba(255, 255, 255, 0.06);
+  --press: rgba(255, 255, 255, 0.1);
+  --sel: #1f3a57;
+  --sel-hover: #24405f;
+  --sel-inactive: #3a3e45;
+  --focus-ring: #6cb2f7;
+
+  --unread-bar: #5aa9f4;
+  --menu-bg: #2c3036;
+  --scroll-thumb: #4c5159;
+  --scroll-thumb-hover: #646a73;
+}
+
+:root[data-look="fluent"] {
+  --r-sm: 4px;
+  --r: 6px;
+  --r-lg: 8px;
+  --r-xl: 10px;
+  --icon-weight: 0.9;
+  --icon-weight-lg: 0.95;
+}
+
+/* The backdrop. */
+:root[data-look="fluent"] .app,
+:root[data-look="fluent"] .composer {
+  background: var(--mica);
+}
+
+/* Scrollbars: thin Fluent rails that thicken on hover. */
+:root[data-look="fluent"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:root[data-look="fluent"] ::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 6px;
+}
+:root[data-look="fluent"] ::-webkit-scrollbar-thumb:hover {
+  border-width: 2px;
+}
+
+/* Ribbon: tabs sit on the backdrop with an underline; the commands are a floating card. */
+:root[data-look="fluent"] .ribbon {
+  border-bottom: 0;
+  background: var(--mica);
+}
+:root[data-look="fluent"] .ribbon .tabs {
+  height: 36px;
+  align-items: center;
+  padding: 0 10px;
+  gap: 2px;
+}
+:root[data-look="fluent"] .ribbon .tab {
+  position: relative;
+  height: 30px;
+  border-radius: var(--r-sm);
+  color: var(--strip-fg-dim);
+}
+:root[data-look="fluent"] .ribbon .tab.on {
+  background: none;
+  color: var(--fg);
+  font-weight: 600;
+}
+:root[data-look="fluent"] .ribbon .tab.on::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 1px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+:root[data-look="fluent"] .ribbon .tab.file {
+  color: var(--accent-text);
+}
+:root[data-look="fluent"] .ribbon .qat {
+  color: var(--fg-2);
+  --icon-accent: var(--accent-text);
+}
+:root[data-look="fluent"] .ribbon .qsep {
+  background: var(--border-strong);
+}
+:root[data-look="fluent"] .ribbon > .body {
+  margin: 0 8px 6px;
+  height: 92px;
+  border-radius: var(--r-lg);
+  background: var(--bg);
+  box-shadow: var(--card-shadow);
+}
+:root[data-look="fluent"] .composer .ribbon > .body {
+  height: 84px;
+}
+:root[data-look="fluent"] .ribbon.slim > .body {
+  height: 40px;
+}
+:root[data-look="fluent"] .ribbon .group + .group::before {
+  top: 10px;
+  bottom: 12px;
+  background: var(--border);
+}
+:root[data-look="fluent"] .ribbon .rb {
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .ribbon .rb.pressed {
+  background: var(--accent-soft);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+:root[data-look="fluent"] .ribbon .find {
+  border-radius: var(--r);
+  border-color: transparent;
+  background: var(--bg-group);
+  border-bottom: 1px solid var(--input-border-bottom);
+}
+:root[data-look="fluent"] .ribbon .find:focus-within {
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Panes: the main views float as cards on the backdrop, with gutters between them. */
+:root[data-look="fluent"] .content {
+  padding: 0 8px 0 0;
+}
+:root[data-look="fluent"] .mail .listwrap,
+:root[data-look="fluent"] .mail .rpwrap,
+:root[data-look="fluent"] .content > :is(.cal-main, .people, .tasks, .outbox),
+:root[data-look="fluent"] .content > aside.todo {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--bg);
+  box-shadow: var(--card-shadow);
+}
+:root[data-look="fluent"] .content > aside.todo {
+  margin-left: 8px;
+  border-left: 0;
+}
+:root[data-look="fluent"] .main > .split.x,
+:root[data-look="fluent"] .mail > .split {
+  background: transparent;
+}
+:root[data-look="fluent"] .main > .split.x {
+  width: 4px;
+}
+:root[data-look="fluent"] .mail > .split.x {
+  width: 8px;
+}
+:root[data-look="fluent"] .mail > .split.y {
+  height: 8px;
+}
+:root[data-look="fluent"] :is(.main, .mail) > .split.x:is(:hover, .dragging) {
+  background: linear-gradient(var(--accent), var(--accent)) center / 2px 100% no-repeat;
+}
+:root[data-look="fluent"] .mail > .split.y:is(:hover, .dragging) {
+  background: linear-gradient(var(--accent), var(--accent)) center / 100% 2px no-repeat;
+}
+:root[data-look="fluent"] .left,
+:root[data-look="fluent"] .strip {
+  background: transparent;
+  border-right: 0;
+}
+
+/* Side lists: rounded selection pills with a short accent indicator. */
+:root[data-look="fluent"] .left :is(.folder, .row, .cal, .head, button.h) {
+  margin-left: 6px;
+  margin-right: 6px;
+  border-radius: var(--r);
+  width: calc(100% - 12px);
+}
+:root[data-look="fluent"] .left :is(.folder.sel, .row.on) {
+  background: var(--sel);
+}
+:root[data-look="fluent"] .pane .folder.sel::before {
+  left: 0;
+  top: 50%;
+  bottom: auto;
+  height: 16px;
+  margin-top: -8px;
+  width: 3px;
+  border-radius: 2px;
+}
+:root[data-look="fluent"] .left .side .row.on {
+  position: relative;
+}
+:root[data-look="fluent"] .left .side .row.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 16px;
+  margin-top: -8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Navigation bar: no rule, a raised pill for the current section. */
+:root[data-look="fluent"] .nav {
+  border-top: 0;
+}
+:root[data-look="fluent"] .nav button {
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .nav button.on {
+  background: var(--bg);
+  box-shadow: var(--card-shadow);
+}
+:root[data-look="fluent"] .nav button.on::after {
+  left: 14px;
+  right: 14px;
+  height: 3px;
+  bottom: 2px;
+}
+:root[data-look="fluent"] .nav.vertical button.on::after {
+  left: 2px;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+}
+
+/* Message list: inset rows with rounded selection, the unread mark a short pill. */
+:root[data-look="fluent"] [data-msglist] .head {
+  border-bottom-color: transparent;
+}
+:root[data-look="fluent"] [data-msglist] .row:is(.msg, .group) {
+  left: 6px;
+  right: 6px;
+  border-radius: var(--r);
+  border-bottom-color: transparent;
+}
+:root[data-look="fluent"] [data-msglist] .row.msg::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 8px;
+  bottom: 0;
+  height: 1px;
+  background: var(--divider);
+  pointer-events: none;
+}
+:root[data-look="fluent"] [data-msglist] .row.msg:is(.sel, :hover)::after {
+  display: none;
+}
+:root[data-look="fluent"] [data-msglist] .msg::before {
+  left: 3px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 2px;
+}
+:root[data-look="fluent"] [data-msglist] .table .row.msg::before {
+  top: 6px;
+  bottom: 6px;
+}
+:root[data-look="fluent"] [data-msglist] .msg.focus.sel {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+:root[data-look="fluent"] [data-msglist] .cols {
+  border-bottom-color: var(--divider);
+}
+:root[data-look="fluent"] [data-msglist] :is(.tcount, .where, .back) {
+  border-radius: var(--r-lg);
+}
+:root[data-look="fluent"] .search {
+  border-radius: var(--r);
+}
+
+/* Reading pane: subtle Fluent buttons, rounded tiles. */
+:root[data-look="fluent"] .rp .act {
+  border-color: transparent;
+  background: var(--bg-group);
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .rp .act:hover {
+  background: var(--sel-inactive);
+}
+:root[data-look="fluent"] .rp .act.icon {
+  background: none;
+}
+:root[data-look="fluent"] .rp :is(.att, .kind) {
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .rp .subject {
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+/* Shared controls. */
+:root[data-look="fluent"] :is(.btn, .input, .select) {
+  border-radius: var(--r);
+}
+
+/* Dialogs: larger corner, Fluent title size, the footer on a tinted band. */
+:root[data-look="fluent"] .dialog {
+  border-radius: var(--r-xl);
+  border-color: transparent;
+}
+:root[data-look="fluent"] .dialog > header h2 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+:root[data-look="fluent"] .dialog > footer {
+  background: var(--bg-sunken);
+  border-top: 1px solid var(--divider);
+  border-radius: 0 0 var(--r-xl) var(--r-xl);
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+:root[data-look="fluent"] .dialog .side {
+  border-bottom-left-radius: 10px;
+}
+:root[data-look="fluent"] .dialog .side button {
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .dialog .side button.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 16px;
+  margin-top: -8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Calendar: borderless rounded events with an inset bar, today as a filled disc. */
+:root[data-look="fluent"] .ce {
+  border-color: transparent;
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .ce::before {
+  left: 3px;
+  top: 3px;
+  bottom: 3px;
+  width: 3px;
+  border-radius: 2px;
+}
+:root[data-look="fluent"] .ce.free {
+  border-color: var(--ce-line);
+}
+:root[data-look="fluent"] .cal-main > .bar h2 {
+  font-size: 20px;
+}
+:root[data-look="fluent"] .tg .dh.today {
+  box-shadow: none;
+}
+:root[data-look="fluent"] .tg .dh.today .dn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  margin: -6px -2px 0 -6px;
+  border-radius: 15px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 17px;
+}
+
+/* Contacts and tasks. */
+:root[data-look="fluent"] article.card .chip {
+  border-radius: 12px;
+}
+:root[data-look="fluent"] :is(.tasks, .people) .th {
+  border-top-color: transparent;
+}
+
+/* Status bar: text straight on the backdrop. */
+:root[data-look="fluent"] .status {
+  border-top: 0;
+  background: transparent;
+}
+:root[data-look="fluent"] .status .sample {
+  border-radius: var(--r-lg);
+  background: var(--bg);
+}
+
+/* AA on the selection: the folder account suffix. */
+:root[data-look="fluent"] .pane .folder.sel .suffix {
+  color: var(--fg-3);
+}
+
+/* ---- Every other surface ------------------------------------------------------------ */
+
+/* Window ribbons (appointment, meeting): tabs underlined, as on the main ribbon. */
+:root[data-look="fluent"] .win .tabs {
+  align-items: center;
+}
+:root[data-look="fluent"] .win .tab {
+  position: relative;
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .win .tab.on {
+  background: none;
+  color: var(--fg);
+}
+:root[data-look="fluent"] .win .tab.on::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* Menus and popovers: a little more air around the rows. */
+:root[data-look="fluent"] .menu {
+  padding: 5px;
+  border-color: transparent;
+}
+:root[data-look="fluent"][data-theme="dark"] .menu {
+  border-color: var(--border);
+}
+
+/* Backstage: the same backdrop, with the current page as a raised pill. */
+:root[data-look="fluent"] .stage nav {
+  background: var(--mica);
+  color: var(--fg);
+  padding-top: 8px;
+}
+:root[data-look="fluent"] .stage nav .back:hover {
+  background: var(--hover);
+}
+:root[data-look="fluent"] .stage nav .item {
+  position: relative;
+  height: 38px;
+  margin: 1px 8px;
+  padding: 0 16px;
+  border-radius: var(--r);
+}
+:root[data-look="fluent"] .stage nav .item:hover {
+  background: var(--hover);
+}
+:root[data-look="fluent"] .stage nav .item.on {
+  background: var(--bg);
+  box-shadow: var(--card-shadow);
+}
+:root[data-look="fluent"] .stage nav .item.on::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 16px;
+  margin-top: -8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+:root[data-look="fluent"] .stage h1 {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+}
+
+/* Invitation and reply bars, event tooltips: rounded to match the cards. */
+:root[data-look="fluent"] :is(.inv, .tip) {
+  border-radius: var(--r-lg);
+}
+
+/* People: the business card view's cards lift slightly, as the panes do. */
+:root[data-look="fluent"] .bcv .card {
+  border-radius: var(--r-lg);
+}
+:root[data-look="fluent"] .bcv .card:not(.sel) {
+  border-color: transparent;
+  box-shadow: var(--card-shadow);
+}
+:root[data-look="fluent"] .bcv .card:not(.sel):hover {
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Phone layout: the compose button a full pill, like the selection. */
+:root[data-look="fluent"] .m-app .fab {
+  border-radius: 28px;
+}
+
+/* The composer: the address block and the page float as cards under the ribbon card
+   (desktop windows only; the phone's full-screen composer stays edge to edge). */
+@media (min-width: 701px) {
+  :root[data-look="fluent"] .composer :is(.head, .page) {
+    margin: 0 8px 8px;
+    border-radius: var(--r-lg);
+    box-shadow: var(--card-shadow);
+  }
+  :root[data-look="fluent"] .composer .head {
+    padding-top: 8px;
+  }
+  :root[data-look="fluent"] .composer .page {
+    overflow: hidden;
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "OtherLook",
+  "version": "0.4.0",
+  "identifier": "dev.otherworld.otherlook",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build && node scripts/prepare-sidecar.mjs",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "OtherLook",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 560,
+        "create": false,
+        "dragDropEnabled": false,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: http:; font-src 'self' data:; connect-src ipc: http://ipc.localhost; frame-src 'self' about: data:; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "devCsp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "publisher": "Otherworld Dev Ltd",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "externalBin": [
+      "binaries/otherlook-mcp"
+    ],
+    "shortDescription": "OtherLook mail",
+    "copyright": "Copyright 2026 Otherworld Dev Ltd",
+    "createUpdaterArtifacts": false,
+    "resources": {
+      "../THIRD-PARTY-NOTICES.txt": "THIRD-PARTY-NOTICES.txt"
+    },
+    "windows": {
+      "signCommand": "node ../scripts/release/sign.mjs %1",
+      "nsis": {
+        "installMode": "currentUser",
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDY1REU2MDNDQzA4QkY4OEQKUldTTitJdkFQR0RlWlVHcjliWlVtUmMrVGQxYjg2OFIxNWdLQmFFdWdjVTV2dWhlRTNaL1pRRXgK",
+      "endpoints": [
+        "https://api.otherworld.dev/v1/updates/otherlook/{{target}}/{{arch}}/{{current_version}}"
+      ],
+      "windows": {
+        "installMode": "quiet"
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-debug-session-event"
+description = "Enables the debug_session_event command without any pre-configured scope."
+commands.allow = ["debug_session_event"]
+
+[[permission]]
+identifier = "deny-debug-session-event"
+description = "Denies the debug_session_event command without any pre-configured scope."
+commands.deny = ["debug_session_event"]

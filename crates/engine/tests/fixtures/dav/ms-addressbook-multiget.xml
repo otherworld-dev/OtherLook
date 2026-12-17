@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<d:multistatus xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns" xmlns:card="urn:ietf:params:xml:ns:carddav" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns"><d:response><d:href>/remote.php/dav/addressbooks/users/probe2/contacts/fix-1.vcf</d:href><d:propstat><d:prop><d:getetag>&quot;9974e6d82b3b94bc13579374c930cd51&quot;</d:getetag><card:address-data>BEGIN:VCARD&#13;
+VERSION:3.0&#13;
+UID:fix-1&#13;
+FN:Ann &amp; Bob &lt;Smith&gt;&#13;
+N:Smith;Ann;;;&#13;
+EMAIL;TYPE=WORK:ann@example.com&#13;
+END:VCARD&#13;
+</card:address-data></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>

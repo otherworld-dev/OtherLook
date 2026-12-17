@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="65%">
+      <stop offset="0" stop-color="#33373C"/>
+      <stop offset="1" stop-color="#1E2124"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- portal ring -->
+  <circle cx="256" cy="256" r="224" fill="none" stroke="#6A92BC" stroke-width="48"/>
+  <g transform="translate(256 256) scale(1.6) translate(-256 -256)">
+    <!-- glyph: envelope -->
+    <g stroke="#F4F0E8" stroke-width="26.88" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <rect x="168" y="196" width="176" height="124" rx="14"/>
+      <polyline points="172,204 256,266 340,204"/>
+    </g>
+  </g>
+</svg>

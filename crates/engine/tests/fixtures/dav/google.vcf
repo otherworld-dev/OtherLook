@@ -1,0 +1,21 @@
+BEGIN:VCARD
+VERSION:3.0
+FN:María José García-López
+N:García-López;María José;;;
+NICKNAME:Majo
+EMAIL;TYPE=INTERNET;TYPE=HOME:majo@home.example
+EMAIL;TYPE=INTERNET;TYPE=WORK:mj.garcia@acme.example
+TEL;TYPE=CELL:+34 612 345 678
+TEL;TYPE=WORK:+34 91 123 4567
+ADR;TYPE=WORK:;;Calle de Alcalá 42\, 3º;Madrid;;28014;Spain
+item1.URL:https\://majo.example.es
+item1.X-ABLabel:blog
+item2.X-ABDATE:2015-06-20
+item2.X-ABLabel:_$!<Anniversary>!$_
+BDAY:--10-31
+ORG:ACME Ibérica
+TITLE:Directora Comercial
+CATEGORIES:myContacts,Clientes
+PHOTO:https://lh3.googleusercontent.com/contacts/AB12cd
+NOTE:Multi-line note\nwith a semicolon\; and comma\, too
+END:VCARD

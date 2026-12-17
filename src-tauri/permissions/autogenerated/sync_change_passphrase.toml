@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sync-change-passphrase"
+description = "Enables the sync_change_passphrase command without any pre-configured scope."
+commands.allow = ["sync_change_passphrase"]
+
+[[permission]]
+identifier = "deny-sync-change-passphrase"
+description = "Denies the sync_change_passphrase command without any pre-configured scope."
+commands.deny = ["sync_change_passphrase"]

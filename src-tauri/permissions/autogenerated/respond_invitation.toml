@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-respond-invitation"
+description = "Enables the respond_invitation command without any pre-configured scope."
+commands.allow = ["respond_invitation"]
+
+[[permission]]
+identifier = "deny-respond-invitation"
+description = "Denies the respond_invitation command without any pre-configured scope."
+commands.deny = ["respond_invitation"]

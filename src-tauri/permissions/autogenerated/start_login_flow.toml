@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-start-login-flow"
+description = "Enables the start_login_flow command without any pre-configured scope."
+commands.allow = ["start_login_flow"]
+
+[[permission]]
+identifier = "deny-start-login-flow"
+description = "Denies the start_login_flow command without any pre-configured scope."
+commands.deny = ["start_login_flow"]

@@ -1,0 +1,67 @@
+[package]
+name = "otherlook-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+rusqlite = { version = "0.37", features = ["bundled"] }
+dirs = "6"
+mail-parser = { version = "0.11", features = ["full_encoding"] }
+ammonia = "4"
+base64 = "0.22"
+async-trait = "0.1"
+uuid = { version = "1", features = ["v4"] }
+async-imap = { version = "0.12.0", default-features = false, features = ["runtime-tokio"] }
+futures = "0.3.34"
+log = "0.4.35"
+chrono = { version = "0.4", default-features = false, features = ["std", "clock"] }
+chrono-tz = "0.10"
+calcard = { version = "0.3", default-features = false }
+iana-time-zone = "0.1"
+quick-xml = "0.42"
+sha2 = { version = "0.10", default-features = false }
+getrandom = { version = "0.3", default-features = false }
+# Settings sync: end-to-end encryption (also used on Android, so nothing desktop-only here).
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+hkdf = "0.12"
+hmac = "0.12"
+chacha20poly1305 = "0.10"
+data-encoding = "2"
+hickory-resolver = { version = "0.26.3", default-features = false, features = ["tokio", "system-config"] }
+
+# Desktop: the OS keychain and the OS TLS stack (SChannel, Secure Transport, OpenSSL).
+[target.'cfg(not(target_os = "android"))'.dependencies]
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-native-tls", "hostname"] }
+async-native-tls = { version = "0.6.0", default-features = false, features = ["runtime-tokio"] }
+keyring = { version = "3", features = ["windows-native", "apple-native", "sync-secret-service", "crypto-rust"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "charset", "http2", "gzip", "form"] }
+# Reading a Thunderbird profile's saved passwords (NSS key4.db and logins.json).
+aes = "0.8"
+des = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+pbkdf2 = "0.12"
+sha1 = "0.10"
+tempfile = "3"
+
+# Android has no keychain (the app supplies a Keystore-backed SecretStore) and no OpenSSL to
+# link, so TLS is rustls (ring) checked against the device's system CA store.
+[target.'cfg(target_os = "android")'.dependencies]
+lettre = { version = "0.11", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "ring", "webpki-roots", "hostname"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "charset", "http2", "gzip", "form"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+webpki-roots = "1"
+# Android's own certificate verifier for IMAP, Nextcloud and OAuth (needs the Kotlin part
+# from its Maven repository; see src-tauri/gen/android/app/build.gradle.kts).
+rustls-platform-verifier = "0.7"
+
+[dev-dependencies]
+tempfile = "3"
+hmac = "0.12"
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "cookies", "form"] }

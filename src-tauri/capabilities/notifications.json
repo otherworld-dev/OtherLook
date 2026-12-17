@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "notifications",
+  "description": "The notification plugin's own permission check, for the windows that ask it. Desktop only: Android posts its own notifications (src/android.rs) and has no notification plugin, so the grant would fail its build.",
+  "windows": [
+    "main",
+    "compose-*"
+  ],
+  "platforms": ["windows", "linux", "macOS"],
+  "permissions": [
+    "notification:allow-is-permission-granted"
+  ]
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-delete-from-sender"
+description = "Enables the delete_from_sender command without any pre-configured scope."
+commands.allow = ["delete_from_sender"]
+
+[[permission]]
+identifier = "deny-delete-from-sender"
+description = "Denies the delete_from_sender command without any pre-configured scope."
+commands.deny = ["delete_from_sender"]

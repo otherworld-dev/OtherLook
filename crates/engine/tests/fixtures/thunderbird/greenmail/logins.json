@@ -1,0 +1,40 @@
+{
+  "nextId": 3,
+  "logins": [
+    {
+      "id": 1,
+      "hostname": "imap://localhost",
+      "httpRealm": "imap://localhost",
+      "formSubmitURL": null,
+      "usernameField": "",
+      "passwordField": "",
+      "encryptedUsername": "MFMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBAENh6xLBKxNGd1g+R5DcTDBCDjRarZ+Lj7C2S9wC4wn14K3r2138xnUp2Gi1HgBuURPw==",
+      "encryptedPassword": "MEMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBDt6LK9mW/dBTkxCO3i1YByBBDQI7CqNMY0ef+/hY5oe6wB",
+      "guid": "{2c65b193b269ef0d399190ab92f92b82}",
+      "encType": 1,
+      "timeCreated": 1767225600001,
+      "timeLastUsed": 1767225600001,
+      "timePasswordChanged": 1767225600001,
+      "timesUsed": 1
+    },
+    {
+      "id": 2,
+      "hostname": "smtp://localhost",
+      "httpRealm": "smtp://localhost",
+      "formSubmitURL": null,
+      "usernameField": "",
+      "passwordField": "",
+      "encryptedUsername": "MFMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBAqpjRQ+MUEFw1I4+GXojQ1BCAzblp7sp1HDm5/WYUviO1nHTmkOWJ3eP0HkGllo1bjUA==",
+      "encryptedPassword": "MEMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBBIwSxLEMYSfhIajZiiJe6xBBB4bk8UXSAwBkaPhTtOTReH",
+      "guid": "{b7e41d3f2a405cf0334f9abd0fb6c383}",
+      "encType": 1,
+      "timeCreated": 1767225600002,
+      "timeLastUsed": 1767225600002,
+      "timePasswordChanged": 1767225600002,
+      "timesUsed": 1
+    }
+  ],
+  "potentiallyVulnerablePasswords": [],
+  "dismissedBreachAlertsByLoginGUID": {},
+  "version": 3
+}

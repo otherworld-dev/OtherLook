@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-compose-init"
+description = "Enables the compose_init command without any pre-configured scope."
+commands.allow = ["compose_init"]
+
+[[permission]]
+identifier = "deny-compose-init"
+description = "Denies the compose_init command without any pre-configured scope."
+commands.deny = ["compose_init"]

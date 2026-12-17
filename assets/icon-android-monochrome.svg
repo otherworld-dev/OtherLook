@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><g transform="translate(256 256) scale(0.6984) translate(-256 -256)"><!-- portal ring -->
+  <circle cx="256" cy="256" r="212" fill="none" stroke="#FFFFFF" stroke-width="24"/>
+  <g transform="translate(256 256) scale(1.45) translate(-256 -256)">
+    <!-- glyph: envelope -->
+    <g stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <rect x="168" y="196" width="176" height="124" rx="14"/>
+      <polyline points="172,204 256,266 340,204"/>
+    </g>
+  </g>
+</g></svg>

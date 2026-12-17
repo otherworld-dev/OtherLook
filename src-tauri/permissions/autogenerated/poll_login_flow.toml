@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-poll-login-flow"
+description = "Enables the poll_login_flow command without any pre-configured scope."
+commands.allow = ["poll_login_flow"]
+
+[[permission]]
+identifier = "deny-poll-login-flow"
+description = "Denies the poll_login_flow command without any pre-configured scope."
+commands.deny = ["poll_login_flow"]

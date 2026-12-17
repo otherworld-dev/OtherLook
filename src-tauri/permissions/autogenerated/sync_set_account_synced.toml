@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-sync-set-account-synced"
+description = "Enables the sync_set_account_synced command without any pre-configured scope."
+commands.allow = ["sync_set_account_synced"]
+
+[[permission]]
+identifier = "deny-sync-set-account-synced"
+description = "Denies the sync_set_account_synced command without any pre-configured scope."
+commands.deny = ["sync_set_account_synced"]

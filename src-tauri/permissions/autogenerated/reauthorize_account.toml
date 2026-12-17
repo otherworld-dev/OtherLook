@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reauthorize-account"
+description = "Enables the reauthorize_account command without any pre-configured scope."
+commands.allow = ["reauthorize_account"]
+
+[[permission]]
+identifier = "deny-reauthorize-account"
+description = "Denies the reauthorize_account command without any pre-configured scope."
+commands.deny = ["reauthorize_account"]

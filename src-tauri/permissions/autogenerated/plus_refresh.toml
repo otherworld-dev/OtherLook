@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-plus-refresh"
+description = "Enables the plus_refresh command without any pre-configured scope."
+commands.allow = ["plus_refresh"]
+
+[[permission]]
+identifier = "deny-plus-refresh"
+description = "Denies the plus_refresh command without any pre-configured scope."
+commands.deny = ["plus_refresh"]

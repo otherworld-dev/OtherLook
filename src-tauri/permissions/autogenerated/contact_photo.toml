@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-contact-photo"
+description = "Enables the contact_photo command without any pre-configured scope."
+commands.allow = ["contact_photo"]
+
+[[permission]]
+identifier = "deny-contact-photo"
+description = "Denies the contact_photo command without any pre-configured scope."
+commands.deny = ["contact_photo"]

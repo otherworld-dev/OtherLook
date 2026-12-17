@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-archive-messages"
+description = "Enables the archive_messages command without any pre-configured scope."
+commands.allow = ["archive_messages"]
+
+[[permission]]
+identifier = "deny-archive-messages"
+description = "Denies the archive_messages command without any pre-configured scope."
+commands.deny = ["archive_messages"]
