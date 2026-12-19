@@ -17,10 +17,25 @@ syncs your calendars, contacts and tasks with Nextcloud. It runs on Windows, Lin
 
 The screenshots use the built-in sample data, so every person, organisation and message in them is made up.
 
+## Nextcloud
+
+OtherLook is built around Nextcloud for everything that is not mail. You sign in to your
+Nextcloud through the browser with Login Flow v2, so OtherLook gets an app password of its own
+and never sees your real password. It then finds your calendars, task lists and address books
+and keeps a full offline copy of them, synced over CalDAV and CardDAV with the Nextcloud
+Calendar, Contacts and Tasks apps. Edits only touch the fields you changed, so nothing another
+app put there is lost.
+
+Meetings with attendees are sent by email from your own mail account, and replies are tracked
+in the calendar. Flagging an email makes a task linked to it, and Claude can read and update
+your calendar, contacts and tasks through the MCP server. How it works, and the Nextcloud
+version it is tested against, is in [OtherLook and Nextcloud](docs/nextcloud.md).
+
 ## Documentation
 
 | Page | What it covers |
 | --- | --- |
+| [OtherLook and Nextcloud](docs/nextcloud.md) | Signing in, what syncs, how conflicts and offline changes are handled, and what it is tested against |
 | [Building and testing](docs/building.md) | The code layout, building on Windows and Linux (natively or in Docker), and the test suites |
 | [Microsoft 365 and Gmail accounts](docs/accounts.md) | How OAuth2 sign-in works, and registering your own sign-in apps with Microsoft and Google |
 | [Android](docs/android.md) | Building for Android, what works differently on a phone, and what has been tested |
