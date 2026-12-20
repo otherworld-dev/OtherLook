@@ -1182,9 +1182,9 @@ mod tests {
     fn input() -> AccountInput {
         AccountInput {
             name: "Work".into(),
-            email: "adam@example.com".into(),
-            display_name: "Adam".into(),
-            username: "adam".into(),
+            email: "quinn@example.com".into(),
+            display_name: "Quinn".into(),
+            username: "quinn".into(),
             imap_host: "localhost".into(),
             imap_port: 143,
             imap_security: Security::None,

@@ -19,8 +19,8 @@ END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
 ORGANIZER;CN=Raj Patel:mailto:raj.patel@contoso.example
-ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Adam Morgan
- :mailto:adam@owner.example
+ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Quinn Sample
+ :mailto:quinn@owner.example
 ATTENDEE;ROLE=OPT-PARTICIPANT;PARTSTAT=ACCEPTED;RSVP=TRUE;CN=Sam O'Example:m
  ailto:Sam@Example.org
 DESCRIPTION;LANGUAGE=en-GB:Monthly finance review.\n\nAgenda attached.\n

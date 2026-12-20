@@ -791,10 +791,10 @@ BEGIN:VCALENDAR\r\nBEGIN:VEVENT\r\nUID:attached\r\nEND:VEVENT\r\nEND:VCALENDAR\r
 
 #[test]
 fn mime_calendar_reply_is_imip() {
-    let from = Address { name: Some("Adam Morgan".into()), email: "adam@owner.example".into() };
+    let from = Address { name: Some("Quinn Sample".into()), email: "quinn@owner.example".into() };
     let to = Address { name: Some("Boss".into()), email: "boss@example.com".into() };
     let ics = "BEGIN:VCALENDAR\r\nMETHOD:REPLY\r\nBEGIN:VEVENT\r\nUID:x\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
-    let raw = build_calendar_reply(&from, &to, "Accepted: Planning", "Adam Morgan has accepted.\r\n", ics, Some("<inv@x>")).unwrap();
+    let raw = build_calendar_reply(&from, &to, "Accepted: Planning", "Quinn Sample has accepted.\r\n", ics, Some("<inv@x>")).unwrap();
     let text = String::from_utf8(raw.clone()).unwrap();
     assert!(text.contains("multipart/alternative"), "{text}");
     assert!(text.contains("text/calendar; method=REPLY; charset=utf-8") || text.contains("text/calendar; method=\"REPLY\""), "{text}");
@@ -802,6 +802,6 @@ fn mime_calendar_reply_is_imip() {
     let parsed = parse(&raw);
     assert_eq!(parsed.subject, "Accepted: Planning");
     assert_eq!(parsed.to[0].email, "boss@example.com");
-    assert!(parsed.body_text.contains("Adam Morgan has accepted."));
+    assert!(parsed.body_text.contains("Quinn Sample has accepted."));
     assert_eq!(calendar_part(&raw).unwrap().replace("\r\n", "\n"), ics.replace("\r\n", "\n"));
 }

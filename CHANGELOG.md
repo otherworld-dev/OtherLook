@@ -95,7 +95,7 @@ All notable changes to OtherLook are recorded here. The format follows
   back out of the folder list, and no update controls (the Play Store updates the app).
 
 ### Fixed
-- Installing or updating while OtherBench, Claude Code or Claude Desktop is using OtherLook's
+- Installing or updating while Claude Code, Claude Desktop or another app is using OtherLook's
   mail tools no longer stops with "Error opening file for writing: otherlook-mcp.exe". The
   copy in use carries on, the new one takes its place, and the old one is tidied away when
   OtherLook next starts. Uninstalling works in the same situation too.

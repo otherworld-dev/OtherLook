@@ -268,7 +268,7 @@ fn get_event_in_full() {
     assert_eq!(e["organizer"]["email"], "boss@example.com");
     let atts = e["attendees"].as_array().unwrap();
     assert_eq!(atts.len(), 2);
-    assert_eq!(atts[0]["email"], "adam@owner.example");
+    assert_eq!(atts[0]["email"], "quinn@owner.example");
     assert_eq!(atts[0]["status"], "accepted");
     assert_eq!(atts[1]["status"], "needs_action");
     assert_eq!(e["my_status"], "accepted");

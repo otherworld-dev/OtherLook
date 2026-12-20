@@ -2,8 +2,8 @@
 // get_invitation, respond_invitation); see mock-dav.ts.
 //
 // A lived-in sample schedule (fictional people and places only) built around the current
-// week: lab days, a weekly supervision with a
-// moved occurrence and a cancelled one, early gym sessions, meetings with attendees,
+// week: studio sessions, a weekly mentoring session with a
+// moved occurrence and a cancelled one, evening choir practice, meetings with attendees,
 // overlapping meetings, a multi-day all-day event, yearly birthdays on a read-only calendar
 // and events either side of the late-October clock change. Recurrences are expanded in
 // local wall-clock time, so a 09:00 series stays at 09:00 across the DST change.
@@ -128,17 +128,17 @@ function seed(cols: Collection[]) {
   // Series. They start ten weeks back, so they cross the late-October clock change.
   add({
     collectionId: P,
-    title: "Gym",
-    location: "Example Leisure Centre",
-    start: at(-70, 6, 30),
-    end: at(-70, 7, 30),
-    repeat: weekly(["MO", "WE", "FR"]),
+    title: "Choir practice (sample)",
+    location: "Example Community Hall",
+    start: at(-70, 19),
+    end: at(-70, 20, 30),
+    repeat: weekly(["MO", "WE"]),
     reminders: [],
   });
   add({
     collectionId: W,
-    title: "Lab day",
-    location: "Example Lab, Building A",
+    title: "Studio session (sample)",
+    location: "Example Studio, Unit 4",
     description: "Sample description: bring the example laptop.",
     start: at(-69, 9),
     end: at(-69, 13),
@@ -146,7 +146,7 @@ function seed(cols: Collection[]) {
   });
   const supervision = add({
     collectionId: W,
-    title: "PhD supervision",
+    title: "Mentoring session (sample)",
     location: "Room 1, Example Building",
     description: "Sample agenda in the shared notes.",
     start: at(-68, 14),
@@ -155,7 +155,7 @@ function seed(cols: Collection[]) {
     organizer: ROBIN,
     attendees: [{ ...ROBIN, role: "CHAIR" }, { ...ME }],
   });
-  // This week's supervision moves to Thursday afternoon; next week's is cancelled.
+  // This week's mentoring session moves to Thursday afternoon; next week's is cancelled.
   {
     const rid = at(2, 14);
     supervision.overrides.set(rid, {
@@ -205,7 +205,7 @@ function seed(cols: Collection[]) {
 
   // This week.
   add({ collectionId: O, title: "Quarterly planning", location: "Example Office", start: at(0, 10), end: at(0, 11, 30) });
-  add({ collectionId: W, title: "Write-up time (flexible)", start: at(0, 13, 30), end: at(0, 15, 30), showAs: "free", reminders: [] });
+  add({ collectionId: W, title: "Focus time (flexible)", start: at(0, 13, 30), end: at(0, 15, 30), showAs: "free", reminders: [] });
   add({
     collectionId: O,
     title: "Demo meeting: example review",
@@ -264,8 +264,8 @@ function seed(cols: Collection[]) {
   // can show but not make (e-mail) or at a set time.
   add({
     collectionId: P,
-    title: "Physio",
-    location: "Sample Clinic",
+    title: "Piano lesson (sample)",
+    location: "Example Music School",
     start: at(1, 8),
     end: at(1, 8, 45),
     repeat: {
@@ -347,7 +347,7 @@ function seed(cols: Collection[]) {
     ["Reading group", W, 60, "Room 101"],
     ["Customer onboarding: Example Co", O, 60, "Online"],
     ["Admin hour (sample)", O, 30, ""],
-    ["Physio", P, 45, "Sample Clinic"],
+    ["Piano lesson (sample)", P, 45, "Example Music School"],
     ["Release planning", O, 60, ""],
     ["Seminar: sample topic", W, 90, "Lecture theatre B"],
     ["Haircut", P, 30, "Example Street"],

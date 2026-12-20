@@ -526,7 +526,7 @@ mod tests {
     }
 
     fn me() -> Address {
-        Address { name: Some("Adam".into()), email: "adam@owner.example".into() }
+        Address { name: Some("Quinn".into()), email: "quinn@owner.example".into() }
     }
 
     #[test]
@@ -535,7 +535,7 @@ mod tests {
         let id = schedule(&s, &draft(a), &me(), &[], &[], NOW + 3600, NOW).unwrap();
         let row = s.outbox_row(id).unwrap();
         assert_eq!(row.recipients, vec!["bob@x.example", "carol@x.example", "dave@x.example"]);
-        assert_eq!(row.envelope_from, "adam@owner.example");
+        assert_eq!(row.envelope_from, "quinn@owner.example");
         let raw = String::from_utf8_lossy(&row.raw).to_lowercase();
         assert!(!raw.contains("bcc:"), "the copy that's sent has no Bcc");
         assert!(String::from_utf8_lossy(&row.draft_raw).to_lowercase().contains("bcc:"));

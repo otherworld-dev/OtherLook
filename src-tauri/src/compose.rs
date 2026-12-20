@@ -277,7 +277,7 @@ mod tests {
         AccountInput {
             name: "Work".into(),
             email: email.into(),
-            display_name: "Adam Morgan".into(),
+            display_name: "Quinn Sample".into(),
             username: email.into(),
             imap_host: "imap.example.com".into(),
             imap_port: 993,
@@ -302,7 +302,7 @@ mod tests {
 
     fn fx() -> Fx {
         let store = Store::open_in_memory().unwrap();
-        let account = store.insert_account(&input("adam@example.com")).unwrap().id;
+        let account = store.insert_account(&input("quinn@example.com")).unwrap().id;
         let inbox = store.upsert_folder(account, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
         let sent = store.upsert_folder(account, "Sent", "Sent", Some("/"), Some(FolderRole::Sent)).unwrap();
         let drafts = store.upsert_folder(account, "Drafts", "Drafts", Some("/"), Some(FolderRole::Drafts)).unwrap();
@@ -345,7 +345,7 @@ mod tests {
     }
 
     const INCOMING: &str = "From: Bob Smith <bob@example.org>
-To: Adam Morgan <ADAM@example.com>, Carol <carol@example.org>
+To: Quinn Sample <QUINN@example.com>, Carol <carol@example.org>
 Cc: dave@example.org, bob@example.org
 Subject: Re: Budget <draft>
 Date: Mon, 02 Nov 2026 01:37:00 +0000
@@ -384,7 +384,7 @@ Numbers attached & checked.
         // A message with a picture shown inline (multipart/related, Content-ID).
         let picture: Vec<u8> = b"\x89PNG\r\n\x1a\n".iter().copied().chain((0..400u32).map(|i| (i * 31) as u8)).collect();
         let original = Draft {
-            to: vec![Address { name: None, email: "adam@example.com".into() }],
+            to: vec![Address { name: None, email: "quinn@example.com".into() }],
             subject: "Sample picture".into(),
             body_html: format!(
                 "<p>Sample picture:</p><img src=\"data:image/png;base64,{}\">",
@@ -400,7 +400,7 @@ Numbers attached & checked.
         let init = resolve_utc(&f, ComposeContext::Reply { message_id: id, all: false });
         assert!(init.draft.body_html.contains("data:image/png;base64,"), "{}", init.draft.body_html);
         // ... and goes out with it as an inline part: multipart/related, a Content-ID, cid:.
-        let me = Address { name: None, email: "adam@example.com".into() };
+        let me = Address { name: None, email: "quinn@example.com".into() };
         let out = mime::build_with_originals(&init.draft, &me, &[], &[], false).unwrap();
         let text = String::from_utf8_lossy(&out).to_string();
         assert!(text.to_ascii_lowercase().contains("multipart/related"), "{text}");
@@ -449,7 +449,7 @@ Numbers attached & checked.
         assert!(d.body_html.starts_with("<div style=\"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm 0cm 0cm\">"));
         assert!(d.body_html.contains("<b>From:</b> Bob Smith &lt;bob@example.org&gt;"), "{}", d.body_html);
         assert!(d.body_html.contains("<b>Sent:</b> Monday, 2 November 2026 01:37"), "{}", d.body_html);
-        assert!(d.body_html.contains("<b>To:</b> Adam Morgan &lt;ADAM@example.com&gt;; Carol &lt;carol@example.org&gt;"));
+        assert!(d.body_html.contains("<b>To:</b> Quinn Sample &lt;QUINN@example.com&gt;; Carol &lt;carol@example.org&gt;"));
         assert!(d.body_html.contains("<b>Cc:</b> dave@example.org; bob@example.org"));
         assert!(d.body_html.contains("<b>Subject:</b> Re: Budget &lt;draft&gt;</p></div>"));
         assert!(d.body_html.contains("white-space:pre-wrap\">Numbers attached &amp; checked."), "{}", d.body_html);
@@ -476,9 +476,9 @@ Numbers attached & checked.
     #[test]
     fn compose_reply_to_my_own_sent_mail_goes_to_original_recipients() {
         let f = fx();
-        let raw = "From: Adam Morgan <adam@example.com>
+        let raw = "From: Quinn Sample <quinn@example.com>
 To: Bob <bob@example.org>
-Cc: carol@example.org, adam@example.com
+Cc: carol@example.org, quinn@example.com
 Subject: RE: Plans
 Date: Mon, 02 Nov 2026 01:37:00 +0000
 Message-ID: <mine@example.com>
@@ -501,7 +501,7 @@ Content-Type: text/html; charset=utf-8
     fn compose_forward_carries_attachments_and_no_recipients() {
         let f = fx();
         let raw = "From: Bob <bob@example.org>
-To: adam@example.com
+To: quinn@example.com
 Subject: Fwd: Report
 Date: Mon, 02 Nov 2026 01:37:00 +0000
 Message-ID: <rep@example.org>
@@ -534,7 +534,7 @@ JVBERi0xLjQK
     #[test]
     fn compose_edit_draft_loads_fields() {
         let f = fx();
-        let raw = "From: Adam Morgan <adam@example.com>
+        let raw = "From: Quinn Sample <quinn@example.com>
 To: Bob <bob@example.org>
 Cc: carol@example.org
 Subject: Half written
@@ -570,7 +570,7 @@ Content-Type: text/html; charset=utf-8
             body_html: "<p>x</p>".into(),
             ..Draft::default()
         };
-        let from = Address { name: None, email: "adam@example.com".into() };
+        let from = Address { name: None, email: "quinn@example.com".into() };
         let raw = String::from_utf8(mime::build_draft(&d, &from, &[]).unwrap()).unwrap();
         let id = add(&f, f.drafts, 1, &raw.replace("\r\n", "\n"));
         let d = resolve_utc(&f, ComposeContext::EditDraft { message_id: id }).draft;
@@ -579,7 +579,7 @@ Content-Type: text/html; charset=utf-8
         assert_eq!(emails(&d.to), vec!["bob@example.org"]);
 
         // A draft saved before Bcc was kept (or by another client) just has none.
-        let id = add(&f, f.drafts, 2, "From: adam@example.com
+        let id = add(&f, f.drafts, 2, "From: quinn@example.com
 To: bob@example.org
 Subject: Old
 

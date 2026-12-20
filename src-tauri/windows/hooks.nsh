@@ -1,6 +1,6 @@
 ; OtherLook installer hooks (Tauri NSIS bundler).
 ;
-; otherlook-mcp.exe is started by Claude Code, Claude Desktop or OtherBench, not by OtherLook,
+; otherlook-mcp.exe is started by Claude Code, Claude Desktop or another MCP client, not by OtherLook,
 ; so the bundler's own "is the app running?" check doesn't see it, and a running copy locks
 ; the file: writing the new one fails with "Error opening file for writing". Ending it isn't
 ; enough, as those apps start it again straight away. Windows does let a running program be
@@ -19,7 +19,7 @@ Var OlMcpTry
 Var OlMcpFind
 Var OlMcpName
 
-!define OLMCP_BUSY "OtherLook's mail tools (otherlook-mcp.exe) are in use by another app, such as OtherBench or Claude.$\r$\n$\r$\nQuit that app, then click Retry."
+!define OLMCP_BUSY "OtherLook's mail tools (otherlook-mcp.exe) are in use by another app, such as Claude.$\r$\n$\r$\nQuit that app, then click Retry."
 
 ; Delete otherlook-mcp.exe from $INSTDIR, waiting up to 5 s for it to close after ending it;
 ; it is still there if that failed. (Callers test for the file, not the error flag: LogicLib's

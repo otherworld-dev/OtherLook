@@ -92,7 +92,7 @@ const SEED: Seed[] = [
   { list: STUDIO, title: "Set up the sample staging server", due: -2, done: 2 },
 
   // Study
-  { list: STUDY, title: "Book the sample lab", due: -1, priority: 5 },
+  { list: STUDY, title: "Book the sample meeting room", due: -1, priority: 5 },
   { list: STUDY, title: "Back up the sample data", due: 0, recurring: true },
   { list: STUDY, title: "Chart the sample data", due: 1, priority: 1, percent: 50,
     notes: "Sample note: use the filtered example data, not the raw sample." },

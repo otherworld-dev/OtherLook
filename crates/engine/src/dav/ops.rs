@@ -1215,7 +1215,7 @@ mod mail_tests {
 BEGIN:VEVENT\r\nUID:meet-1\r\nDTSTAMP:20261101T000000Z\r\nSEQUENCE:0\r\n\
 DTSTART:20261110T100000Z\r\nDTEND:20261110T110000Z\r\nSUMMARY:Planning\r\n\
 ORGANIZER;CN=Boss:mailto:boss@example.com\r\n\
-ATTENDEE;CN=Adam;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:adam@owner.example\r\n\
+ATTENDEE;CN=Quinn;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:quinn@owner.example\r\n\
 ATTENDEE;CN=Other;PARTSTAT=ACCEPTED:mailto:other@example.com\r\n\
 X-KEEP:me\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 
@@ -1223,7 +1223,7 @@ X-KEEP:me\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
     /// holds events and tasks. Returns (store, account, inbox, calendar).
     fn setup() -> (Store, i64, i64, i64) {
         let s = Store::open_in_memory().unwrap();
-        let a = s.insert_account(&crate::store::tests::account_input("adam@owner.example")).unwrap().id;
+        let a = s.insert_account(&crate::store::tests::account_input("quinn@owner.example")).unwrap().id;
         let inbox = s.upsert_folder(a, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
         let input = DavAccountInput {
             name: "NC".into(),
@@ -1251,7 +1251,7 @@ X-KEEP:me\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 
     /// The PARTSTAT on my ATTENDEE line.
     fn my_partstat(raw: &str) -> String {
-        let line = unfold(raw).into_iter().find(|l| l.starts_with("ATTENDEE") && l.contains("adam@owner.example")).unwrap();
+        let line = unfold(raw).into_iter().find(|l| l.starts_with("ATTENDEE") && l.contains("quinn@owner.example")).unwrap();
         line.split(';').find_map(|p| p.strip_prefix("PARTSTAT=")).unwrap().split(':').next().unwrap().to_string()
     }
 
@@ -1261,7 +1261,7 @@ X-KEEP:me\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 
     fn deliver_from(s: &Store, account: i64, folder: i64, uid: u32, from: &str, ics: &str) -> i64 {
         let raw = format!(
-            "From: Someone <{from}>\r\nTo: adam@owner.example\r\nSubject: Invitation: Planning\r\n\
+            "From: Someone <{from}>\r\nTo: quinn@owner.example\r\nSubject: Invitation: Planning\r\n\
 Message-ID: <inv-{uid}@example.com>\r\nMIME-Version: 1.0\r\n\
 Content-Type: multipart/alternative; boundary=\"b\"\r\n\r\n--b\r\nContent-Type: text/plain\r\n\r\n\
 You're invited.\r\n--b\r\nContent-Type: text/calendar; method=REQUEST; charset=utf-8\r\n\r\n{ics}\r\n--b--\r\n"
@@ -1295,7 +1295,7 @@ You're invited.\r\n--b\r\nContent-Type: text/calendar; method=REQUEST; charset=u
         // Accept: stored in the default (writable) calendar with my PARTSTAT, without METHOD,
         // everyone else untouched, and marked to be pushed with Schedule-Reply: F.
         let ans = answer_invitation(&s, m, AttendeeStatus::Accepted, None).unwrap();
-        assert_eq!((ans.method.as_str(), ans.my_email.as_str(), ans.account_id), ("REQUEST", "adam@owner.example", a));
+        assert_eq!((ans.method.as_str(), ans.my_email.as_str(), ans.account_id), ("REQUEST", "quinn@owner.example", a));
         assert_eq!(ans.organizer.as_ref().map(|o| o.email.as_str()), Some("boss@example.com"));
         assert_eq!(ans.message_id_header.as_deref(), Some("inv-1@example.com"));
         let id = ans.event_id.unwrap();
@@ -1444,7 +1444,7 @@ You're invited.\r\n--b\r\nContent-Type: text/calendar; method=REQUEST; charset=u
         let o = s.get_object(id).unwrap();
         assert!(o.raw.starts_with(&series[..series.find("END:VEVENT").unwrap()]), "{}", o.raw);
         assert_eq!(o.raw.matches("BEGIN:VEVENT").count(), 2);
-        assert!(o.raw.contains("PARTSTAT=ACCEPTED:mailto:adam") && o.raw.contains("PARTSTAT=TENTATIVE;RSVP=TRUE:mailto:adam"), "{}", o.raw);
+        assert!(o.raw.contains("PARTSTAT=ACCEPTED:mailto:quinn") && o.raw.contains("PARTSTAT=TENTATIVE;RSVP=TRUE:mailto:quinn"), "{}", o.raw);
         assert!(o.no_schedule);
         assert_eq!(invitation_for_message(&s, m).unwrap().unwrap().my_status, Some(AttendeeStatus::Tentative));
         // 10, 17 (moved to 15:00) and 24 November.
@@ -1548,18 +1548,18 @@ DTSTART:20261110T100000Z\r\nDTEND:20261110T110000Z\r\nSUMMARY:Dentist\r\nEND:VEV
     #[test]
     fn dav_invitation_needs_me_on_the_list() {
         let (s, a, inbox, _) = setup();
-        let to_alias = INVITE.replace("adam@owner.example", "adam.morgan@example.org");
+        let to_alias = INVITE.replace("quinn@owner.example", "quinn.sample@example.org");
         let m = deliver(&s, a, inbox, 1, &to_alias);
         let err = answer_invitation(&s, m, AttendeeStatus::Accepted, None).unwrap_err();
         assert!(matches!(&err, Error::Invalid(t) if t.contains("attendee list")), "{err:?}");
         assert!(s.event_id_by_uid("meet-1").unwrap().is_none(), "nothing stored");
         // With the address as an alias, it's me.
-        s.set_setting(ALIASES_SETTING, " Adam.Morgan@example.org , other@alias.example").unwrap();
-        assert!(my_emails(&s).unwrap().contains(&"adam.morgan@example.org".to_string()));
+        s.set_setting(ALIASES_SETTING, " Quinn.Sample@example.org , other@alias.example").unwrap();
+        assert!(my_emails(&s).unwrap().contains(&"quinn.sample@example.org".to_string()));
         let ans = answer_invitation(&s, m, AttendeeStatus::Accepted, None).unwrap();
-        assert_eq!(ans.my_email, "adam.morgan@example.org");
+        assert_eq!(ans.my_email, "quinn.sample@example.org");
         // A published event (no reply expected) can be added without being on any list.
-        let published = INVITE.replace("METHOD:REQUEST", "METHOD:PUBLISH").replace("meet-1", "pub-1").replace("adam@owner.example", "x@y.example");
+        let published = INVITE.replace("METHOD:REQUEST", "METHOD:PUBLISH").replace("meet-1", "pub-1").replace("quinn@owner.example", "x@y.example");
         let p = deliver(&s, a, inbox, 2, &published);
         assert!(!invitation_for_message(&s, p).unwrap().unwrap().can_reply);
         assert!(answer_invitation(&s, p, AttendeeStatus::Accepted, None).unwrap().event_id.is_some());

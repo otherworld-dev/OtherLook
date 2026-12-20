@@ -142,7 +142,7 @@ fn dav_ical_outlook_windows_zone_and_raw_rule() {
     assert!(o.has_attendees);
     assert_eq!(o.show_as, "tentative");
     assert_eq!(o.attendee_statuses[1], ("sam@example.org".to_string(), AttendeeStatus::Accepted));
-    assert_eq!(o.my_status_for(&["ADAM@owner.example".into()]), Some(AttendeeStatus::NeedsAction));
+    assert_eq!(o.my_status_for(&["QUINN@owner.example".into()]), Some(AttendeeStatus::NeedsAction));
     assert_eq!(o.my_status_for(&["nobody@example.com".into()]), None);
 }
 
@@ -662,13 +662,13 @@ fn dav_ical_task_edits_and_new_tasks() {
 
 #[test]
 fn dav_ical_invitation_and_reply() {
-    let inv = parse_invitation(OUTLOOK, &["someone@else.example".into(), "Adam@Owner.example".into()]).unwrap();
+    let inv = parse_invitation(OUTLOOK, &["someone@else.example".into(), "Quinn@Owner.example".into()]).unwrap();
     assert_eq!(inv.method, "REQUEST");
     assert_eq!(inv.event.title, "Finance review");
     assert_eq!(inv.my_status, Some(AttendeeStatus::NeedsAction));
     assert_eq!(inv.existing_event_id, None);
 
-    let r = reply(OUTLOOK, "adam@owner.example", AttendeeStatus::Accepted).unwrap();
+    let r = reply(OUTLOOK, "quinn@owner.example", AttendeeStatus::Accepted).unwrap();
     let ls = logical_lines(&r, &["DTSTAMP"]);
     assert_eq!(
         ls,
@@ -681,7 +681,7 @@ fn dav_ical_invitation_and_reply() {
             "UID:040000008200E00074C5B7101A82E00800000000A0B1C2D3E4F5A6B7C8D9E0F1A2B3C4D5",
             "SEQUENCE:0",
             "ORGANIZER;CN=Raj Patel:mailto:raj.patel@contoso.example",
-            "ATTENDEE;ROLE=REQ-PARTICIPANT;CN=Adam Morgan;PARTSTAT=ACCEPTED:mailto:adam@owner.example",
+            "ATTENDEE;ROLE=REQ-PARTICIPANT;CN=Quinn Sample;PARTSTAT=ACCEPTED:mailto:quinn@owner.example",
             "SUMMARY;LANGUAGE=en-GB:Finance review",
             "END:VEVENT",
             "END:VCALENDAR",
@@ -693,19 +693,19 @@ fn dav_ical_invitation_and_reply() {
     assert!(r.contains("ATTENDEE;PARTSTAT=TENTATIVE:mailto:guest@example.com\r\n"));
     // An occurrence invitation keeps its RECURRENCE-ID and time zone.
     let one = OUTLOOK.replace("RRULE:FREQ=MONTHLY;UNTIL=20270326T100000Z;INTERVAL=1;BYDAY=FR;BYSETPOS=-1\n", "RECURRENCE-ID;TZID=GMT Standard Time:20261127T100000\n");
-    let inv = parse_invitation(&one, &["adam@owner.example".into()]).unwrap();
+    let inv = parse_invitation(&one, &["quinn@owner.example".into()]).unwrap();
     assert_eq!(inv.event.recurrence_id, Some(ts("2026-11-27T10:00:00Z")));
-    let r = reply(&one, "adam@owner.example", AttendeeStatus::Declined).unwrap();
+    let r = reply(&one, "quinn@owner.example", AttendeeStatus::Declined).unwrap();
     assert!(r.contains("RECURRENCE-ID;TZID=GMT Standard Time:20261127T100000\r\n") && r.contains("TZID:GMT Standard Time\r\n"));
     let no_org = OUTLOOK.replace("ORGANIZER;CN=Raj Patel:mailto:raj.patel@contoso.example\n", "");
-    assert!(reply(&no_org, "adam@owner.example", AttendeeStatus::Accepted).is_err());
+    assert!(reply(&no_org, "quinn@owner.example", AttendeeStatus::Accepted).is_err());
 }
 
 #[test]
 fn dav_ical_set_my_status_changes_only_my_partstat() {
-    let out = set_my_status(OUTLOOK, "Adam@Owner.example", AttendeeStatus::Declined).unwrap();
+    let out = set_my_status(OUTLOOK, "Quinn@Owner.example", AttendeeStatus::Declined).unwrap();
     let (added, removed) = diff(OUTLOOK, &out);
-    assert_eq!(added, vec!["ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=DECLINED;RSVP=TRUE;CN=Adam Morgan:mailto:adam@owner.example".to_string()]);
+    assert_eq!(added, vec!["ATTENDEE;ROLE=REQ-PARTICIPANT;PARTSTAT=DECLINED;RSVP=TRUE;CN=Quinn Sample:mailto:quinn@owner.example".to_string()]);
     assert_eq!(removed.len(), 1);
     assert!(out.contains("SEQUENCE:0\r\nLOCATION"), "SEQUENCE isn't bumped by an attendee");
     assert!(set_my_status(OUTLOOK, "nobody@example.com", AttendeeStatus::Accepted).is_err());
@@ -737,7 +737,7 @@ fn dav_ical_sequence_only_moves_for_my_own_meetings() {
     e.reminders = vec![30];
     for out in [
         apply_event(Some(OUTLOOK), &e, EditScope::Series).unwrap(),
-        apply_event_for(Some(OUTLOOK), &e, EditScope::Series, &["adam@owner.example".into()]).unwrap(),
+        apply_event_for(Some(OUTLOOK), &e, EditScope::Series, &["quinn@owner.example".into()]).unwrap(),
     ] {
         assert!(out.contains("SEQUENCE:0\r\n") && out.contains("DTSTAMP:20261020T081500Z\r\n"), "{out}");
         assert_ne!(out, crlf(OUTLOOK));
@@ -745,10 +745,10 @@ fn dav_ical_sequence_only_moves_for_my_own_meetings() {
     let rid = ts("2026-11-27T10:00:00Z");
     let mut o = parse_event(OUTLOOK, Some(rid)).unwrap();
     o.location = "Room 2".into();
-    let out = apply_event_for(Some(OUTLOOK), &o, EditScope::ThisOccurrence, &["adam@owner.example".into()]).unwrap();
+    let out = apply_event_for(Some(OUTLOOK), &o, EditScope::ThisOccurrence, &["quinn@owner.example".into()]).unwrap();
     assert_eq!(out.matches("\r\nSEQUENCE:0\r\n").count(), 2, "{out}");
     assert_eq!(out.matches("\r\nDTSTAMP:20261020T081500Z\r\n").count(), 2, "the organiser's, on the new override too: {out}");
-    let out = delete_occurrence_for(OUTLOOK, rid, &["adam@owner.example".into()]).unwrap();
+    let out = delete_occurrence_for(OUTLOOK, rid, &["quinn@owner.example".into()]).unwrap();
     assert!(out.contains("SEQUENCE:0\r\n") && out.contains("EXDATE"), "{out}");
 
     // My own meeting (I'm the organiser): it does.

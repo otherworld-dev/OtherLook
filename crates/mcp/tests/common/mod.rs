@@ -57,7 +57,7 @@ impl<'a> Msg<'a> {
             uid,
             message_id,
             from,
-            to: vec![addr("Adam Test", "adam@owner.example")],
+            to: vec![addr("Quinn Test", "quinn@owner.example")],
             subject,
             body,
             date,
@@ -142,8 +142,8 @@ pub fn seed() -> Seed {
     let db = dir.path().join("otherlook.db");
     let s = Store::open(&db).unwrap();
     unlock_plus(&s);
-    let acc = s.insert_account(&account_input("adam@owner.example", "Adam Test")).unwrap().id;
-    let acc2 = s.insert_account(&account_input("adam@example.org", "Adam Other")).unwrap().id;
+    let acc = s.insert_account(&account_input("quinn@owner.example", "Quinn Test")).unwrap().id;
+    let acc2 = s.insert_account(&account_input("quinn@example.org", "Quinn Other")).unwrap().id;
     let f = |a, p: &str, n: &str, r| s.upsert_folder(a, p, n, Some("/"), r).unwrap();
     let inbox = f(acc, "INBOX", "Inbox", Some(FolderRole::Inbox));
     let sent = f(acc, "Sent", "Sent", Some(FolderRole::Sent));
@@ -161,7 +161,7 @@ pub fn seed() -> Seed {
     let mut r = Msg::new(
         1,
         "re-inv1@owner.example",
-        ("Adam Test", "adam@owner.example"),
+        ("Quinn Test", "quinn@owner.example"),
         "RE: Quarterly invoice",
         "Thanks Bob, paid today.\n\nOn Mon, Bob Builder wrote:\n> Please find the invoice for Q3 below.",
         T0 + 3600,
@@ -330,7 +330,7 @@ SUMMARY:Lunch with Carol\r\nLOCATION:The Crown\r\nDESCRIPTION:Bring the plans\r\
 pub const MEETING_ICS: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nBEGIN:VEVENT\r\n\
 UID:meeting-1\r\nDTSTAMP:20261001T000000Z\r\nDTSTART:20261105T140000Z\r\nDTEND:20261105T150000Z\r\n\
 SUMMARY:Budget review\r\nORGANIZER;CN=Boss:mailto:boss@example.com\r\n\
-ATTENDEE;CN=Adam Test;PARTSTAT=ACCEPTED:mailto:adam@owner.example\r\n\
+ATTENDEE;CN=Quinn Test;PARTSTAT=ACCEPTED:mailto:quinn@owner.example\r\n\
 ATTENDEE;CN=Carol;PARTSTAT=NEEDS-ACTION:mailto:carol@example.net\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
 
 pub const HOLIDAY_ICS: &str = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//test//EN\r\nBEGIN:VEVENT\r\n\
@@ -389,7 +389,7 @@ pub fn seed_dav(seed: &Seed) -> DavSeed {
 
     let conn = rusqlite::Connection::open(&seed.db).unwrap();
     conn.execute(
-        "INSERT INTO dav_accounts (name, server_url, username) VALUES ('Nextcloud', 'https://cloud.example.com', 'adam')",
+        "INSERT INTO dav_accounts (name, server_url, username) VALUES ('Nextcloud', 'https://cloud.example.com', 'quinn')",
         [],
     )
     .unwrap();
@@ -404,11 +404,11 @@ pub fn seed_dav(seed: &Seed) -> DavSeed {
         .unwrap();
         conn.last_insert_rowid()
     };
-    let book = coll("addressBook", "addressbooks/users/adam/contacts", "Contacts", None, false, false);
-    let holidays = coll("calendar", "calendars/adam/holidays", "Holidays", Some("#FF0000"), true, false);
-    let personal = coll("calendar", "calendars/adam/personal", "Personal", Some("#0082C9"), true, false);
-    let tasks = coll("calendar", "calendars/adam/tasks", "Tasks", Some("#00AA00"), false, true);
-    let work = coll("calendar", "calendars/adam/work", "Work", None, true, false);
+    let book = coll("addressBook", "addressbooks/users/alex/contacts", "Contacts", None, false, false);
+    let holidays = coll("calendar", "calendars/alex/holidays", "Holidays", Some("#FF0000"), true, false);
+    let personal = coll("calendar", "calendars/alex/personal", "Personal", Some("#0082C9"), true, false);
+    let tasks = coll("calendar", "calendars/alex/tasks", "Tasks", Some("#00AA00"), false, true);
+    let work = coll("calendar", "calendars/alex/work", "Work", None, true, false);
 
     let s = Store::open(&seed.db).unwrap();
     let standup = ops::put_event_raw(&s, work, None, STANDUP_ICS).unwrap();

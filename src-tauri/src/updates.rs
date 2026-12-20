@@ -1286,7 +1286,7 @@ mod imp {
 pub use imp::*;
 
 /// Whether a file next to OtherLook is an `otherlook-mcp.exe` the installer moved aside.
-/// A copy Claude or OtherBench was running can't be overwritten, so the installer renames it
+/// A copy Claude or another MCP client was running can't be overwritten, so the installer renames it
 /// (`otherlook-mcp.exe.old`, or `otherlook-mcp.exe.<n>.old` when an earlier one is still
 /// there) and writes the new one in its place (src-tauri/windows/hooks.nsh).
 #[cfg_attr(not(windows), allow(dead_code))]

@@ -5,7 +5,7 @@
 //! ```text
 //! docker run -d --name otherlook-greenmail -p 3025:3025 -p 3143:3143 -p 3465:3465 -p 3993:3993 \
 //!   -e GREENMAIL_OPTS="-Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled" \
-//!   greenmail/standalone
+//!   greenmail/standalone:2.1.15
 //! OTHERLOOK_TEST_IMAP=1 cargo test -p otherlook-engine --test greenmail -- --include-ignored --test-threads=1
 //! ```
 //!
@@ -985,7 +985,7 @@ async fn starttls_against_server_without_it_fails_cleanly() {
     if !enabled() {
         return;
     }
-    // GreenMail 2.1 doesn't advertise STARTTLS on its plain ports (IMAP CAPABILITY has no
+    // GreenMail 2.1.15 (the pinned image) doesn't advertise STARTTLS on its plain ports (IMAP CAPABILITY has no
     // STARTTLS, SMTP EHLO neither), so the best we can check is that asking for it gives a
     // clear error and saves nothing, rather than silently falling back to plain text.
     let fx = fixture();

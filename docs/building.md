@@ -86,7 +86,7 @@ The IMAP/SMTP integration tests run against GreenMail in Docker:
 ```
 docker run -d --name otherlook-greenmail -p 3025:3025 -p 3143:3143 -p 3465:3465 -p 3993:3993 \
   -e GREENMAIL_OPTS="-Dgreenmail.setup.test.all -Dgreenmail.hostname=0.0.0.0 -Dgreenmail.auth.disabled" \
-  greenmail/standalone
+  greenmail/standalone:2.1.15
 OTHERLOOK_TEST_IMAP=1 cargo test -p otherlook-engine --test greenmail -- --include-ignored --test-threads=1
 ```
 

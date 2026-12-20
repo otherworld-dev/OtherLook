@@ -244,7 +244,7 @@ fn accounts_and_folders() {
     let r = c.call_json("list_accounts", json!({}));
     let accounts = r["accounts"].as_array().unwrap();
     assert_eq!(accounts.len(), 2);
-    assert_eq!(accounts[0], json!({ "id": s.acc, "name": "adam@owner.example", "email": "adam@owner.example" }));
+    assert_eq!(accounts[0], json!({ "id": s.acc, "name": "quinn@owner.example", "email": "quinn@owner.example" }));
 
     let r = c.call_json("list_folders", json!({ "account_id": s.acc }));
     let folders = r["folders"].as_array().unwrap();
@@ -411,10 +411,10 @@ fn get_message_text_and_html() {
     let m = c.call_json("get_message", json!({ "id": s.invoice }));
     assert_eq!(m["id"], s.invoice);
     assert_eq!(m["from"], "Bob Builder <bob@example.com>");
-    assert_eq!(m["to"], json!(["Adam Test <adam@owner.example>"]));
+    assert_eq!(m["to"], json!(["Quinn Test <quinn@owner.example>"]));
     assert_eq!(m["subject"], "Quarterly invoice");
     assert_eq!(m["folder"], "INBOX");
-    assert_eq!(m["account"], "adam@owner.example");
+    assert_eq!(m["account"], "quinn@owner.example");
     assert_eq!(m["unread"], true);
     assert_eq!(m["attachments"], json!([]));
     assert_eq!(m["thread_messages"], 2);
@@ -436,7 +436,7 @@ fn get_message_reads_a_partly_downloaded_message() {
     // A large message synced without its attachment (a skeleton, see engine partial.rs):
     // the body text is in the store, so get_message and search still work.
     let s = seed();
-    let skeleton = "From: Sam Sample <sam@example.com>\r\nTo: adam@owner.example\r\n\
+    let skeleton = "From: Sam Sample <sam@example.com>\r\nTo: quinn@owner.example\r\n\
         Subject: Sample photos\r\nMessage-ID: <photos@example.com>\r\nDate: Mon, 21 Sep 2026 10:00:00 +0000\r\n\
         MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"b1\"\r\n\r\n\
         --b1\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nSample text about a quokka, with sample photos attached.\r\n\
@@ -536,7 +536,7 @@ fn top_senders_counts() {
     assert_eq!(r["distinct_senders"], 4);
     assert_eq!(r["senders"].as_array().unwrap().len(), 1);
     let r = c.call_json("top_senders", json!({ "account_id": s.acc, "role": "sent" }));
-    assert_eq!(r["senders"][0]["email"], "adam@owner.example");
+    assert_eq!(r["senders"][0]["email"], "quinn@owner.example");
 }
 
 // ------------------------------------------------------------------------------ changes
@@ -707,7 +707,7 @@ fn save_draft_reply_sets_threading_subject_and_quote() {
         "save_draft",
         json!({ "reply_to_id": s.invoice, "body": "Hi Bob,\n\nThanks, I'll pay it this week.\n\nAdam" }),
     );
-    assert!(text.starts_with("Draft saved to Drafts for adam@owner.example; it appears once OtherLook syncs. It has not been sent: Adam Test must review and send it from OtherLook."), "{text}");
+    assert!(text.starts_with("Draft saved to Drafts for quinn@owner.example; it appears once OtherLook syncs. It has not been sent: Quinn Test must review and send it from OtherLook."), "{text}");
 
     let drafts = drafts_raw(&s.db);
     assert_eq!(drafts.len(), 1);
@@ -716,7 +716,7 @@ fn save_draft_reply_sets_threading_subject_and_quote() {
     assert!(raw.contains("Subject: RE: Quarterly invoice\r\n"), "{raw}");
     assert!(raw.contains("In-Reply-To: <inv1@example.com>"), "{raw}");
     assert!(raw.contains("References: <inv1@example.com>"), "{raw}");
-    assert!(raw.contains("From: \"Adam Test\" <adam@owner.example>") || raw.contains("From: Adam Test <adam@owner.example>"), "{raw}");
+    assert!(raw.contains("From: \"Quinn Test\" <quinn@owner.example>") || raw.contains("From: Quinn Test <quinn@owner.example>"), "{raw}");
     assert!(raw.contains("To: \"Bob Builder\" <bob@example.com>") || raw.contains("To: Bob Builder <bob@example.com>"), "{raw}");
     assert!(!raw.to_lowercase().contains("bcc:"));
 

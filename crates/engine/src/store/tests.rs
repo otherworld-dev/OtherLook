@@ -59,7 +59,7 @@ pub(crate) fn msg(
         parsed: ParsedMessage {
             subject: subject.into(),
             from: Some(addr(from.0, from.1)),
-            to: vec![addr("Adam", "adam@owner.example")],
+            to: vec![addr("Quinn", "quinn@owner.example")],
             cc: vec![],
             reply_to: vec![],
             date,
@@ -80,7 +80,7 @@ pub(crate) fn msg(
 /// Store with one account, Inbox (id `inbox`) and Trash; returns (store, account, inbox, trash).
 pub(crate) fn setup() -> (Store, i64, i64, i64) {
     let s = Store::open_in_memory().unwrap();
-    let a = s.insert_account(&account_input("adam@owner.example")).unwrap();
+    let a = s.insert_account(&account_input("quinn@owner.example")).unwrap();
     let inbox = s.upsert_folder(a.id, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
     let trash = s.upsert_folder(a.id, "Trash", "Trash", Some("/"), Some(FolderRole::Trash)).unwrap();
     (s, a.id, inbox, trash)
@@ -219,7 +219,7 @@ fn store_delete_account_cascades() {
     s.save_signature(&Signature {
         id: None,
         name: "Work".into(),
-        body_html: "<p>Adam</p>".into(),
+        body_html: "<p>Quinn</p>".into(),
         account_id: Some(a),
         default_new: true,
         default_reply: false,
@@ -394,8 +394,8 @@ fn store_get_message_detail_and_raw() {
     assert_eq!(d.summary.subject, "Detail");
     assert!(d.summary.has_attachments);
     assert_eq!(d.from.name.as_deref(), Some("Bob"));
-    assert_eq!(d.to[0].email, "adam@owner.example");
-    assert_eq!(d.summary.to_display, "Adam");
+    assert_eq!(d.to[0].email, "quinn@owner.example");
+    assert_eq!(d.summary.to_display, "Quinn");
     assert_eq!(d.cc[0].email, "carol@x.example");
     assert_eq!(d.message_id.as_deref(), Some("d@x"));
     assert_eq!(d.in_reply_to.as_deref(), Some("b@x"));
@@ -430,7 +430,7 @@ fn store_thread_spans_folders_oldest_first() {
     let (s, a, inbox, trash) = setup();
     let mut m1 = msg(a, inbox, Some(1), "t1@x", ("Bob", "bob@x.example"), "Plan", "x", 100);
     m1.parsed.thread_id = "t1@x".into();
-    let mut m2 = msg(a, trash, Some(1), "t2@x", ("Adam", "adam@owner.example"), "Re: Plan", "x", 200);
+    let mut m2 = msg(a, trash, Some(1), "t2@x", ("Quinn", "quinn@owner.example"), "Re: Plan", "x", 200);
     m2.parsed.thread_id = "t1@x".into();
     let mut m3 = msg(a, inbox, Some(2), "t3@x", ("Bob", "bob@x.example"), "Re: Plan", "x", 300);
     m3.parsed.thread_id = "t1@x".into();
@@ -606,7 +606,7 @@ fn store_suggest_addresses() {
     assert_eq!(jones.len(), 1);
     assert_eq!(jones[0].email, "carol@y.example");
     // Recipients count too; limit applies.
-    assert_eq!(s.suggest_addresses("adam", 10).unwrap()[0].email, "adam@owner.example");
+    assert_eq!(s.suggest_addresses("quinn", 10).unwrap()[0].email, "quinn@owner.example");
     assert_eq!(s.suggest_addresses("", 2).unwrap().len(), 2);
     assert!(s.suggest_addresses("%", 10).unwrap().is_empty());
 }
@@ -864,7 +864,7 @@ fn store_recent_mail_with_and_message_by_id() {
     let (s, a, inbox, trash) = setup();
     let sent = s.upsert_folder(a, "Sent", "Sent", Some("/"), Some(FolderRole::Sent)).unwrap();
     let from_ann = s.upsert_message(&msg(a, inbox, Some(1), "1@x", ("Ann", "Ann@X.example.org"), "From Ann", "x", 10)).unwrap();
-    let mut to_ann = msg(a, sent, Some(1), "2@x", ("Adam", "adam@owner.example"), "To Ann", "x", 20);
+    let mut to_ann = msg(a, sent, Some(1), "2@x", ("Quinn", "quinn@owner.example"), "To Ann", "x", 20);
     to_ann.parsed.to = vec![addr("Ann", "ann@x.example.org")];
     let to_ann = s.upsert_message(&to_ann).unwrap();
     let mut cc_ann = msg(a, inbox, Some(2), "3@x", ("Bob", "bob@x.example.org"), "Cc Ann", "x", 30);
@@ -898,7 +898,7 @@ fn store_version_8_keeps_existing_mail_whole_without_refetching() {
     let path = dir.path().join("v6.db");
     let (id, inbox, raw) = {
         let s = Store::open(&path).unwrap();
-        let a = s.insert_account(&account_input("adam@owner.example")).unwrap().id;
+        let a = s.insert_account(&account_input("quinn@owner.example")).unwrap().id;
         let inbox = s.upsert_folder(a, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
         let m = msg(a, inbox, Some(1), "old@x", ("Pat Placeholder", "pat@example.org"), "Sample", "sample text", 10);
         let id = s.upsert_message(&m).unwrap();
@@ -943,7 +943,7 @@ fn store_version_7_from_either_branch_migrates_to_both() {
     let path = dir.path().join("snooze7.db");
     let id = {
         let s = Store::open(&path).unwrap();
-        let a = s.insert_account(&account_input("adam@owner.example")).unwrap().id;
+        let a = s.insert_account(&account_input("quinn@owner.example")).unwrap().id;
         let inbox = s.upsert_folder(a, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
         let id = s.upsert_message(&msg(a, inbox, Some(1), "a@x", ("Alex Example", "alex@example.com"), "s", "b", 10)).unwrap();
         s.conn
@@ -963,7 +963,7 @@ fn store_version_7_from_either_branch_migrates_to_both() {
     let path = dir.path().join("mail7.db");
     let id = {
         let s = Store::open(&path).unwrap();
-        let a = s.insert_account(&account_input("adam@owner.example")).unwrap().id;
+        let a = s.insert_account(&account_input("quinn@owner.example")).unwrap().id;
         let inbox = s.upsert_folder(a, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
         let mut m = msg(a, inbox, Some(1), "b@x", ("Sam Sample", "sam@example.com"), "s", "b", 10);
         m.raw = b"Subject: s\r\n\r\nsample\r\n".to_vec();
@@ -1032,7 +1032,7 @@ fn store_message_addresses_backfilled_by_the_migration() {
     let path = dir.path().join("m.db");
     {
         let s = Store::open(&path).unwrap();
-        let a = s.insert_account(&account_input("adam@owner.example")).unwrap().id;
+        let a = s.insert_account(&account_input("quinn@owner.example")).unwrap().id;
         let inbox = s.upsert_folder(a, "INBOX", "Inbox", Some("/"), Some(FolderRole::Inbox)).unwrap();
         s.upsert_message(&msg(a, inbox, Some(1), "1@x", ("Ann", "ann@x.example.org"), "Hi", "x", 10)).unwrap();
         // As a version-4 database would have it: no index rows yet.
@@ -1060,7 +1060,7 @@ fn store_message_addresses_backfilled_by_the_migration() {
     }
     let s = Store::open(&path).unwrap();
     assert_eq!(s.recent_mail_with("ann@x.example.org", 5).unwrap().len(), 1);
-    assert_eq!(s.recent_mail_with("adam@owner.example", 5).unwrap().len(), 1, "recipients too");
+    assert_eq!(s.recent_mail_with("quinn@owner.example", 5).unwrap().len(), 1, "recipients too");
 }
 
 #[test]
