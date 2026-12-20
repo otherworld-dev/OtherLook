@@ -74,7 +74,6 @@ separate service and not part of this repository. The app only talks to it over 
 
 ## Contributing
 
-Issues and suggestions are welcome on GitHub. If you would like to send a pull request, please
-open an issue first so the change can be discussed. Otherworld Dev Ltd also distributes its own
-builds of OtherLook, so before a pull request is merged you will be asked to agree that your
-change can be included in those builds as well as under the AGPL.
+Bug reports and suggestions are welcome as GitHub issues. OtherLook is developed by Otherworld
+Dev Ltd alone, so pull requests are not accepted. If you have found a fix, please describe it
+in an issue instead.
